@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bitcoin post-quantum upgrade proposals</title>
+<meta name="claude:search" content="An interactive, multilingual explainer of the December 2026 Bitcoin post-quantum upgrade proposals: the Delving Bitcoin design, SHRINCS signatures, the P-521 Tripwire, Hashcover and LNP/BP alternatives. Readers try a P2MR spend explorer, a Tripwire simulator, a filterable feedback board and a comparison table, in English, Italian or Spanish. Clean Bitcoin-orange infographic style with dark mode.">
+<meta name="description" content="A neutral, interactive guide to the December 2026 proposals for a Bitcoin post-quantum cryptography upgrade.">
+<meta name="theme-color" content="#F7931A">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script>
+  // Apply the saved theme before first paint to avoid a flash.
+  (function () {
+    try {
+      var t = localStorage.getItem('pq-theme');
+      if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="ui.skip">Skip to content</a>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
+
+<header class="topbar">
+  <a class="brand" href="#top">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#F7931A"/><path d="M11 9h7a4 4 0 0 1 0 8h-7zm0 8h8a4 4 0 0 1 0 8h-8zM13 7v2m4-2v2m-4 16v2m4-2v2" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+    <span data-i18n="ui.brand">Bitcoin PQ proposals</span>
+  </a>
+  <div class="tools">
+    <div class="lang" role="group" aria-label="Language" id="langSwitch">
+      <button type="button" data-lang="en-US">EN</button>
+      <button type="button" data-lang="it">IT</button>
+      <button type="button" data-lang="es">ES</button>
+    </div>
+    <button type="button" class="iconbtn" id="themeBtn" aria-label="Toggle dark mode">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <button type="button" class="iconbtn" id="printBtn" aria-label="Print">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" id="toc" aria-label="Sections"></nav>
+  <main id="main"></main>
+</div>
+
+<footer class="foot" id="foot"></footer>
+
+<script src="assets/i18n/en-US.js"></script>
+<script src="assets/i18n/it.js"></script>
+<script src="assets/i18n/es.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
