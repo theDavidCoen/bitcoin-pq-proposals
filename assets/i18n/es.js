@@ -37,7 +37,8 @@ window.PQ_I18N['es'] = {
       dec8: { title: 'Más de 200 respuestas.', text: 'Críticas a la exclusión de secp256k1, al Tripwire obligatorio y al modo stateful de SHRINCS.', more: 'Tras las objeciones de James O\'Beirne y otros, secp256k1 se volvió a añadir como firma adicional en las opciones híbridas. Una ruta solo con secp256k1 sigue excluida.' },
       dec9: { title: 'LNP/BP "Simply Modernized".', text: 'Maxim Orlovsky propone un diseño mínimo con Decaf448 y sin Tripwire.', more: 'Una sola leaf version, un opcode SHRINCS, opcodes Schnorr sobre Decaf448 y todas las reglas actuales de secp256k1.' },
       dec10: { title: 'BIP de SHRINCS, Hashcover, plan en dos fases.', text: 'Tres publicaciones en un día.', more: 'El BIP de la firma SHRINCS se abrió como PR #2407 de bitcoin/bips. Hashcover propone solo P2MR más un opcode SHRINCS. Un usuario de Delving (pyth) propone asegurar ahora y activar las nuevas firmas solo si hace falta.' },
-      dec11: { title: 'Borrador de BIP P2ST.', text: 'LNP/BP propone una alternativa más ligera al output P2MR del BIP-360.', more: 'Pay-to-Script-Tree elimina restos de Taproot (annex, byte de leaf version, control block) y amplía los límites de tamaño lo suficiente para SHRINCS.' }
+      dec11: { title: 'Borrador de BIP P2ST y una ruta en tres niveles.', text: 'LNP/BP propone una alternativa más ligera al output P2MR del BIP-360; Brandon Black traza una ruta más allá de Hashcover.', more: 'Pay-to-Script-Tree elimina restos de Taproot (annex, byte de leaf version, control block) y amplía los límites de tamaño lo suficiente para SHRINCS. El mismo día, Brandon Black (reardencode) propuso tres soft forks independientes: primero Hashcover, luego curvas de Koblitz más grandes y por último opcodes tripwire opcionales.' },
+      dec12: { title: 'Seguimientos para Lightning y wallets.', text: 'Canales Lightning híbridos poscuánticos y claves SHRINCS desde una semilla.', more: 'roasbeef esbozó canales que combinan firmas MuSig2 con SHRINCS stateful en cada ruta de gasto. 21Fruits preguntó cómo derivar claves SHRINCS de una semilla BIP39, ya que una clave restaurada no puede restaurar su contador.' }
     }
   },
 
@@ -162,7 +163,7 @@ window.PQ_I18N['es'] = {
   },
 
   feedback: {
-    eyebrow: 'Hilo de Delving, 7-11 dic', title: 'Qué dice la comunidad',
+    eyebrow: 'Hilo de Delving, 7-13 dic', title: 'Qué dice la comunidad',
     lead: 'Filtra por tema y postura. Las posturas están parafraseadas de publicaciones públicas y pueden haber cambiado.',
     topicLabel: 'Tema', stanceLabel: 'Postura',
     topics: { all: 'Todos los temas', leaf: 'Leaf versions', curve: 'P-521 vs secp256k1', trip: 'Tripwire', process: 'Proceso y monederos' },
@@ -194,7 +195,11 @@ window.PQ_I18N['es'] = {
       posner: 'Un primer soft fork solo con P2MR y SHRINCS; las curvas se deciden después.',
       pyth: 'Activar a principios de 2027 no es serio, dado el trabajo de revisión, implementación y monederos necesario.',
       chow: 'Duda que un monedero restaurado desde copia de seguridad pueda usar con seguridad firmas stateful, lo que convierte el modo stateful en "una penalización a la autocustodia".',
-      bitgould: 'Las claves SHRINCS estáticas y los contadores de firma podrían vincular gastos y dañar la privacidad.'
+      bitgould: 'Las claves SHRINCS estáticas y los contadores de firma podrían vincular gastos y dañar la privacidad.',
+      maredia_dec: 'Evan y Shehzan Maredia siguen pidiendo una hoja solo secp256k1. Pieter Wuille respondió que el objetivo es dejar secp256k1.',
+      zipkin: 'Un comienzo aún más pequeño: un output solo P-521, sin Tripwire ni SHRINCS, dejando lo poscuántico para un fork posterior.',
+      gould_shared: 'Una hoja SHRINCS compartida entre outputs podría vincular gastos y dañar la privacidad.',
+      poinsot_cache: 'Planteó una caché de firmas para limitar el tiempo de validación de las grandes firmas SHRINCS.'
     }
   },
 
@@ -207,9 +212,10 @@ window.PQ_I18N['es'] = {
       flow: [['out', 'Output P2MR'], ['+'], ['pqc', 'Opcode de verificación SHRINCS'], ['+'], ['ecc', 'secp256k1 como hoy']],
       blocks: [
         { t: 'Qué deja fuera y por qué', cls: 't-trip', items: ['<b>Tripwire:</b> nuevo, con motivos poco claros, y podría usarse para desactivar secp256k1 en las monedas P2MR.', '<b>P-521:</b> innecesaria por ahora; más adelante podría estudiarse una curva Koblitz más grande.'] },
-        { t: 'Qué mantiene y por qué', cls: 't-pqc', items: ['<b>secp256k1:</b> útil incluso debilitada, para Lightning, Ark y MuSig2.', '<b>Un solo opcode</b> en el Script de siempre deja abiertas las opciones de los monederos.'] }
+        { t: 'Qué mantiene y por qué', cls: 't-pqc', items: ['<b>secp256k1:</b> útil incluso debilitada, para Lightning, Ark y MuSig2.', '<b>Un solo opcode</b> en el Script de siempre deja abiertas las opciones de los monederos.'] },
+        { t: 'Ruta en tres niveles · Brandon Black, Delving, 11 dic', cls: 't-out', items: ['<b>Nivel 1</b> · Hashcover: P2MR más un opcode SHRINCS.', '<b>Nivel 2</b> · claves de Koblitz más grandes (bk383, bk511) como tipos de clave opcionales.', '<b>Nivel 3</b> · opcodes tripwire opcionales que permiten a un script desactivar un tipo de clave cuando se rompe públicamente.'] }
       ],
-      note: 'El formato del opcode está por definir. Sin plan de activación: desarrollar, probar y esperar al consenso de la comunidad. Se presenta como un subconjunto opcional y aditivo del diseño de Delving.'
+      note: 'El formato del opcode está por definir. Sin plan de activación: desarrollar, probar y esperar al consenso de la comunidad. Se presenta como un subconjunto opcional y aditivo del diseño de Delving. En la ruta en tres niveles cada nivel es un soft fork separado; los niveles 2 y 3 son opcionales.'
     },
     lnpbp: {
       title: 'LNP/BP · Maxim Orlovsky', meta: 'Delving Bitcoin, 9 y 11 dic 2026 · ver también @lnp_bp en X',
@@ -235,7 +241,9 @@ window.PQ_I18N['es'] = {
         { t: 'Un opcode por esquema', p: 'benthecarman, detallado por Erick Cestari: opcodes separados para cada tipo de firma, más un opcode Tripwire opcional.' },
         { t: 'El primer paso más pequeño', p: 'Jesse Posner: un primer soft fork solo con P2MR y SHRINCS; las curvas se deciden después.' },
         { t: 'Codificación en el prefijo de la clave', p: 'Salvatore Ingala: indicar qué esquema usa una clave, y si aplica un Tripwire, con un byte de prefijo en la propia clave.' },
-        { t: 'CHECKSIGMUX', p: 'Borrador separado del trabajo de SHRINCS: un único checksig cuyo byte de prefijo elige el esquema de firma o el híbrido.' }
+        { t: 'CHECKSIGMUX', p: 'Borrador separado del trabajo de SHRINCS: un único checksig cuyo byte de prefijo elige el esquema de firma o el híbrido.' },
+        { t: 'Canales Lightning híbridos', p: 'roasbeef, 12 dic: cada output de canal tiene una hoja ECC (MuSig2 con P-521 o secp256k1) y una hoja híbrida que añade SHRINCS stateful. Un protocolo de commitment por turnos evita reutilizar el estado SHRINCS. Pregunta abierta: ¿hace falta una hoja solo SHRINCS?' },
+        { t: 'Claves SHRINCS desde una semilla', p: '21Fruits, 12 dic: aún no hay un estándar para derivar claves SHRINCS de una semilla BIP39. Una clave restaurada no restaura su contador, así que las firmas recurren a la gran forma stateless.' }
       ]
     },
     bips: {
@@ -257,7 +265,7 @@ window.PQ_I18N['es'] = {
     question: 'Pregunta',
     cols: { delving: 'Diseño de Delving (10 desarrolladores)', hashcover: 'Hashcover', lnpbp: 'LNP/BP (Orlovsky)', twophase: 'Dos fases (pyth)', bips: 'BIP-360 + BIP-361' },
     colsShort: { delving: 'Delving', hashcover: 'Hashcover', lnpbp: 'LNP/BP', twophase: 'Dos fases', bips: 'BIP-360/361' },
-    rows: { output: 'Nuevo output', pqsig: 'Firma poscuántica', curve: 'Curva elíptica más grande', secp: 'secp256k1', trip: 'Tripwire o desactivación forzada', existing: '¿Afecta a monedas existentes?', philosophy: 'Filosofía', status: 'Estado (11 dic 2026)' },
+    rows: { output: 'Nuevo output', pqsig: 'Firma poscuántica', curve: 'Curva elíptica más grande', secp: 'secp256k1', trip: 'Tripwire o desactivación forzada', existing: '¿Afecta a monedas existentes?', philosophy: 'Filosofía', status: 'Estado (14 dic 2026)' },
     cells: {
       output: { delving: 'Estilo P2MR, dos leaf versions (PQC, ECC)', hashcover: 'P2MR', lnpbp: 'P2MR con una leaf version, o el borrador más ligero P2ST', twophase: 'P2MR, una leaf version', bips: 'P2MR (BIP-360)' },
       pqsig: { delving: '<b>SHRINCS</b>, obligatoria en cada output', hashcover: '<b>SHRINCS</b> vía opcode, opcional', lnpbp: '<b>SHRINCS</b> vía opcode, opcional', twophase: '<b>Clave basada en hash</b> comprometida ya, verificada solo en la fase 2', bips: '<b>Aún sin elegir</b> (el BIP-361 necesita una)' },
@@ -326,11 +334,15 @@ window.PQ_I18N['es'] = {
       optech: 'Bitcoin Optech Newsletter #435',
       teeth: 'bitcoindev: Giving teeth to expected EC disabling',
       bip360: 'BIP-360: Pay to Merkle Root',
-      bip361: 'BIP-361: Post Quantum Migration and Legacy Signature Sunset'
+      bip361: 'BIP-361: Post Quantum Migration and Legacy Signature Sunset',
+      threeTier: 'Delving Bitcoin: Hashcover and beyond, a three-tier path',
+      lnHybrid: 'Delving Bitcoin: Hybrid Post Quantum Lightning Channels',
+      shrincsSeed: 'Delving Bitcoin: Deriving SHRINCS keys from a BIP39 seed phrase'
     },
     logTitle: 'Registro de cambios',
     log: [
-      { date: '2026-12-11', text: 'Primera edición: diseño de Delving (con la incorporación de híbridos secp256k1), PR de SHRINCS #2407, Hashcover, LNP/BP, enfoque en dos fases, BIP-360/361.' }
+      { date: '2026-12-11', text: 'Primera edición: diseño de Delving (con la incorporación de híbridos secp256k1), PR de SHRINCS #2407, Hashcover, LNP/BP, enfoque en dos fases, BIP-360/361.' },
+      { date: '2026-12-14', text: 'Ruta en tres niveles de Hashcover (Delving t/3567); canales Lightning híbridos poscuánticos (t/3575); derivación de claves SHRINCS desde semilla (t/3583); nuevos comentarios en Delving del 11 al 13 dic. Estado del diseño y de los BIP sin cambios.' }
     ]
   }
 };
