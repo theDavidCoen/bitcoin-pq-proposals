@@ -11,6 +11,7 @@ Languages: **English (US)**, **Italiano**, **Español**.
 - The P-521 vs secp256k1 debate and the P-521 NUMS Tripwire
 - Community feedback from the Delving thread
 - Alternatives: [Hashcover](https://hashcover.org/), LNP/BP (Simply Modernized, P2ST), the two-phase approach, and other ideas
+- [Ethan Heilman's proposal](https://www.ethanheilman.com/x/32/index.html) for non-interactive transaction compression with STARKs
 - Earlier foundations: BIP-360 (P2MR) and BIP-361 (legacy signature sunset)
 - A side-by-side comparison, guidance for holders, a glossary and sources
 

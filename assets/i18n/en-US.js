@@ -201,7 +201,7 @@ window.PQ_I18N['en-US'] = {
   alternatives: {
     eyebrow: 'Other designs', title: 'Alternatives and related proposals',
     lead: 'Most alternatives keep P2MR and SHRINCS, keep secp256k1 fully usable, and drop the Tripwire. Pick a tab.',
-    tabs: { hashcover: 'Hashcover', lnpbp: 'LNP/BP', twophase: 'Two-phase', more: 'Other ideas', bips: 'BIP-360 / 361' },
+    tabs: { hashcover: 'Hashcover', lnpbp: 'LNP/BP', twophase: 'Two-phase', stark: 'STARKs', more: 'Other ideas', bips: 'BIP-360 / 361' },
     hashcover: {
       title: 'Hashcover', meta: 'hashcover.org · updated 10 Dec 2026 · listed contacts: @reardencode (Brandon Black), James O\'Beirne, Jon Atack, Rijndael, @portlandhodl, avg_gary, Giacomo Zucco',
       flow: [['out', 'P2MR output'], ['+'], ['pqc', 'SHRINCS verify opcode'], ['+'], ['ecc', 'secp256k1 as today']],
@@ -228,6 +228,15 @@ window.PQ_I18N['en-US'] = {
         { t: 'Phase 2 · Rescue', cls: 't-trip', p: 'Deployed only if real threats appear: a second soft fork turns on verification of the committed keys, so coins can move through the new schemes.' }
       ],
       note: 'No disabling switch in phase 1. Shinobi replied that splitting risks deploying P2MR with no usable post-quantum scheme.'
+    },
+    stark: {
+      title: 'Non-interactive transaction compression (NTC)', meta: 'Ethan Heilman · 7 Apr 2025 · Research proposal for a new transaction type',
+      blocks: [
+        { t: 'Signature aggregation', cls: 't-pqc', p: 'Users sign independently. For transactions using the new format, a miner replaces the individual post-quantum signatures in a block with one <b>STARK</b> proving that all of them are valid. Nodes verify the proof.' },
+        { t: 'One input and two outputs', cls: 't-out', p: 'Heilman assumes 2 bytes for a compressed input reference and 37 per output, giving <b>2 + 2 × 37 = 76 bytes</b>. This estimate excludes the shared proof and gives no virtual size (vB) for calculating fees.' },
+        { t: 'Relay and mining costs', p: 'Larger signatures leave more room for savings on chain. Nodes may still relay full transactions, and slow proof generation could favor larger miners.' },
+        { t: 'CoinJoin', p: 'A fee reduction for combining payments in one transaction could encourage CoinJoin. A miner can also prove separate payments together, leaving the links between inputs and outputs visible.' }
+      ]
     },
     more: {
       title: 'Other ideas in the debate', meta: 'From the Delving threads and Bitcoin Optech #435',
@@ -299,6 +308,7 @@ window.PQ_I18N['en-US'] = {
       ['Leaf', 'One spending script inside the tree. Only the leaf you use is revealed.'],
       ['Leaf version', 'A tag that tells nodes which rule set applies to a leaf.'],
       ['SHRINCS', 'A hash-based signature scheme for Bitcoin ("Shrunken SPHINCS"), relying only on SHA-256.'],
+      ['STARK', 'A cryptographic proof that lets someone check a computation without repeating it. In non-interactive transaction compression (NTC), the computation checks many signatures.'],
       ['Stateful / stateless', 'Stateful signing needs a counter but gives small signatures; stateless needs no counter but is larger.'],
       ['Hybrid', 'A spend that requires two or three different signature types at once.'],
       ['P-521', 'The largest standard NIST prime-field elliptic curve.'],
@@ -321,6 +331,7 @@ window.PQ_I18N['en-US'] = {
       simply: 'Delving Bitcoin: Simply Modernized Bitcoin Cryptography',
       p2st: 'Delving Bitcoin: P2ST BIP draft',
       twophase: 'Delving Bitcoin: A two-phase approach',
+      stark: 'Ethan Heilman · Some Thoughts on Post Quantum Signatures and Scaling Bitcoin',
       leaftypes: 'Delving Bitcoin: Separate leaf types for ECC and PQC scripts',
       statement: 'Delving Bitcoin: Joint statement on post-quantum signature prioritization',
       optech: 'Bitcoin Optech Newsletter #435',
@@ -330,6 +341,7 @@ window.PQ_I18N['en-US'] = {
     },
     logTitle: 'Update log',
     log: [
+      { date: '2026-12-14', text: 'Added Ethan Heilman’s proposal for transaction compression with STARKs.' },
       { date: '2026-12-11', text: 'First edition: Delving design (incl. secp256k1 hybrid update), SHRINCS PR #2407, Hashcover, LNP/BP, two-phase approach, BIP-360/361.' }
     ]
   }

@@ -201,7 +201,7 @@ window.PQ_I18N['it'] = {
   alternatives: {
     eyebrow: 'Altri design', title: 'Alternative e proposte collegate',
     lead: 'Quasi tutte le alternative mantengono P2MR e SHRINCS, lasciano secp256k1 pienamente utilizzabile ed eliminano il Tripwire. Scegli una scheda.',
-    tabs: { hashcover: 'Hashcover', lnpbp: 'LNP/BP', twophase: 'Due fasi', more: 'Altre idee', bips: 'BIP-360 / 361' },
+    tabs: { hashcover: 'Hashcover', lnpbp: 'LNP/BP', twophase: 'Due fasi', stark: 'STARK', more: 'Altre idee', bips: 'BIP-360 / 361' },
     hashcover: {
       title: 'Hashcover', meta: 'hashcover.org · aggiornato il 10 dic 2026 · contatti indicati: @reardencode (Brandon Black), James O\'Beirne, Jon Atack, Rijndael, @portlandhodl, avg_gary, Giacomo Zucco',
       flow: [['out', 'Output P2MR'], ['+'], ['pqc', 'Opcode di verifica SHRINCS'], ['+'], ['ecc', 'secp256k1 come oggi']],
@@ -228,6 +228,15 @@ window.PQ_I18N['it'] = {
         { t: 'Fase 2 · Soccorso', cls: 't-trip', p: 'Solo se emergono minacce reali: un secondo soft fork attiva la verifica delle chiavi impegnate, così le monete possono muoversi con i nuovi schemi.' }
       ],
       note: 'Nessuna disattivazione nella fase 1. Shinobi ha obiettato che dividere rischia di introdurre P2MR senza uno schema post-quantistico utilizzabile.'
+    },
+    stark: {
+      title: 'Compressione non interattiva delle transazioni (NTC)', meta: 'Ethan Heilman · 7 apr 2025 · Proposta di ricerca per un nuovo tipo di transazione',
+      blocks: [
+        { t: 'Aggregazione delle firme', cls: 't-pqc', p: 'Gli utenti firmano in modo indipendente. Per le transazioni nel nuovo formato, il miner sostituisce le singole firme post-quantistiche del blocco con un’unica prova <b>STARK</b> che ne dimostra la validità. I nodi verificano la prova.' },
+        { t: 'Un input e due output', cls: 't-out', p: 'Heilman ipotizza 2 byte per il riferimento compresso dell’input e 37 per ogni output, per un totale di <b>2 + 2 × 37 = 76 byte</b>. La stima esclude la prova condivisa e non indica la dimensione virtuale (vB) necessaria per calcolare le commissioni.' },
+        { t: 'Costi di propagazione e mining', p: 'Più grandi sono le firme, maggiore è lo spazio che si può risparmiare sulla blockchain. I nodi potrebbero comunque dover trasmettere le transazioni complete. Se generare la prova richiedesse molto tempo, i miner più grandi ne sarebbero avvantaggiati.' },
+        { t: 'CoinJoin', p: 'Commissioni più basse per chi riunisce più pagamenti in una sola transazione potrebbero incentivare i CoinJoin. Il miner può anche generare una prova unica per pagamenti separati, lasciando visibili i legami tra input e output.' }
+      ]
     },
     more: {
       title: 'Altre idee nel dibattito', meta: 'Dai thread di Delving e da Bitcoin Optech #435',
@@ -299,6 +308,7 @@ window.PQ_I18N['it'] = {
       ['Foglia (leaf)', 'Uno script di spesa dentro l\'albero. Viene rivelata solo la foglia che usi.'],
       ['Leaf version', 'Un\'etichetta che dice ai nodi quale insieme di regole si applica a una foglia.'],
       ['SHRINCS', 'Uno schema di firma basato su hash per Bitcoin ("Shrunken SPHINCS"), che si affida solo a SHA-256.'],
+      ['STARK', 'Una prova crittografica che permette di verificare un calcolo senza ripeterlo. Nella compressione non interattiva delle transazioni (NTC), il calcolo verifica la validità di molte firme.'],
       ['Stateful / stateless', 'La firma stateful richiede un contatore ma è piccola; quella stateless non ne ha bisogno ma è più grande.'],
       ['Ibrido', 'Una spesa che richiede due o tre tipi di firma diversi insieme.'],
       ['P-521', 'La più grande curva ellittica standard del NIST su campo primo.'],
@@ -321,6 +331,7 @@ window.PQ_I18N['it'] = {
       simply: 'Delving Bitcoin: Simply Modernized Bitcoin Cryptography',
       p2st: 'Delving Bitcoin: bozza BIP P2ST',
       twophase: 'Delving Bitcoin: approccio in due fasi',
+      stark: 'Ethan Heilman · Some Thoughts on Post Quantum Signatures and Scaling Bitcoin',
       leaftypes: 'Delving Bitcoin: Separate leaf types for ECC and PQC scripts',
       statement: 'Delving Bitcoin: dichiarazione congiunta sulle firme post-quantistiche',
       optech: 'Bitcoin Optech Newsletter #435',
@@ -330,6 +341,7 @@ window.PQ_I18N['it'] = {
     },
     logTitle: 'Registro degli aggiornamenti',
     log: [
+      { date: '2026-12-14', text: 'Aggiunta la proposta di Ethan Heilman sulla compressione delle transazioni con prove STARK.' },
       { date: '2026-12-11', text: 'Prima edizione: design di Delving (con l\'aggiunta degli ibridi secp256k1), PR SHRINCS #2407, Hashcover, LNP/BP, approccio in due fasi, BIP-360/361.' }
     ]
   }

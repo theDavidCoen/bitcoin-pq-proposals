@@ -73,7 +73,7 @@
       { id: 'chow', topic: 'process', stance: 'opposes', who: 'Ava Chow' },
       { id: 'bitgould', topic: 'process', stance: 'opposes', who: 'bitgould' }
     ],
-    altTabs: ['hashcover', 'lnpbp', 'twophase', 'more', 'bips'],
+    altTabs: ['hashcover', 'lnpbp', 'twophase', 'stark', 'more', 'bips'],
     compare: {
       cols: ['delving', 'hashcover', 'lnpbp', 'twophase', 'bips'],
       rows: ['output', 'pqsig', 'curve', 'secp', 'trip', 'existing', 'philosophy', 'status'],
@@ -105,6 +105,7 @@
       ['simply', 'https://delvingbitcoin.org/t/simply-modernized-bitcoin-cryptography/3459'],
       ['p2st', 'https://delvingbitcoin.org/t/bip-draft-pay-to-script-tree-p2st-outputs-consensus-layer/3552'],
       ['twophase', 'https://delvingbitcoin.org/t/a-two-phases-approach-to-the-potential-cryptography-upgrade/3495'],
+      ['stark', 'https://www.ethanheilman.com/x/32/index.html'],
       ['leaftypes', 'https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288'],
       ['statement', 'https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166'],
       ['optech', 'https://bitcoinops.org/en/newsletters/2026/12/11/'],
@@ -112,7 +113,7 @@
       ['bip360', 'https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki'],
       ['bip361', 'https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki']
     ],
-    updated: '2026-12-11'
+    updated: '2026-12-14'
   };
 
   /* ---------- State ---------- */
