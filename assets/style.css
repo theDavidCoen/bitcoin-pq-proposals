@@ -310,8 +310,6 @@ dl.gloss dd { margin: 2px 0 0; color: var(--ink-2); font-size: 14.5px; }
 .cmp thead th.dim { opacity: .5; }
 
 /* Fat-curve trade-offs */
-.quote { margin: 0 0 18px; padding: 14px 18px; border-left: 0; border-radius: var(--radius); background: var(--bg-2); }
-.quote p { margin: 0 0 6px; font-size: 18px; line-height: 1.45; font-style: italic; }
-.quote cite { font-size: 13px; color: var(--muted, inherit); font-style: normal; }
 table.fat td { font-size: 13.5px; }
 .cmp .sub { display: block; font-weight: 400; font-size: 12px; opacity: .8; }
+.fbi a.src { font-size: 13px; white-space: nowrap; }

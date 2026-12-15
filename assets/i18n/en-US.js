@@ -107,7 +107,7 @@ window.PQ_I18N['en-US'] = {
     keyTitle: 'One 48-byte public key', keySub: 'built only from SHA-256',
     stateful: { t: 'Stateful mode', size: 'from 548 B', p: 'Small signatures, but the wallet must remember a counter of how many times it has signed. Reusing a count is unsafe.' },
     stateless: { t: 'Stateless mode', size: 'up to 5,777 B', p: 'No counter needed. Safe after restoring a seed or across many devices. About ten times larger, so higher fees.' },
-    modesCap: 'Both modes sign for the same key. The latest BIP text no longer calls stateful "primary" and stateless a "fallback".',
+    modesCap: 'Both modes sign for the same key. The latest BIP text no longer calls stateful "primary" and stateless a "fallback" (<a href="https://github.com/bitcoin/bips/pull/2407" rel="noopener noreferrer" target="_blank">PR #2407</a>).',
     sizesTitle: 'How big is a signature, and what does it cost?',
     scale: 'Chart scale', linear: 'Linear scale', log: 'Log scale',
     bars: { secp: 'secp256k1 Schnorr (today)', p521: 'P-521 signature', sf: 'SHRINCS stateful (min)', sl: 'SHRINCS stateless (max)', slh: 'NIST SLH-DSA-128s' },
@@ -132,7 +132,7 @@ window.PQ_I18N['en-US'] = {
       { t: 'secp256k1', p: 'Bitcoin\'s curve today. Audited library; powers Schnorr, MuSig2 and Lightning.', who: 'Kept by Hashcover and LNP/BP. Hybrid-only in the Delving design.' },
       { t: 'P-521', p: 'Largest standard NIST prime curve. HSM and hardware support; BIP32 derivation works.', who: 'Delving pick. Doubts: NIST origin, about 3.6× secp256k1\'s verification cost per byte (early estimate, Greg Sanders).' },
       { t: 'Decaf448', p: 'Non-NIST, above 256 bits, and supports Schnorr for MuSig, FROST and PTLCs.', who: 'LNP/BP (Maxim Orlovsky) pick.' },
-      { t: 'A bigger Koblitz curve', p: 'A larger, "secp512k1-style" relative of today\'s curve.', who: 'Floated by benthecarman and Hashcover. Would be new and unproven.' }
+      { t: 'A bigger Koblitz curve', p: 'A larger relative of today\'s curve, such as secp512k1.', who: 'Floated by benthecarman and Hashcover. Would be new and unproven.' }
     ],
     curvesCap: 'Bigger curves resist classical attacks longer; none resists a large quantum computer.',
     simTitle: 'Tripwire simulator',
@@ -163,12 +163,13 @@ window.PQ_I18N['en-US'] = {
   },
 
   feedback: {
-    eyebrow: 'Delving thread, 7 to 13 Dec', title: 'What the community is saying',
-    lead: 'Filter by topic and stance. Positions are paraphrased from public posts and may have evolved since.',
+    eyebrow: 'Delving and beyond, 7 to 15 Dec', title: 'What the community is saying',
+    lead: 'Filter by topic and stance. Positions are paraphrased from public posts and may have evolved since; direct quotes link to their source.',
     topicLabel: 'Topic', stanceLabel: 'Stance',
     topics: { all: 'All topics', leaf: 'Leaf versions', curve: 'P-521 vs secp256k1', trip: 'Tripwire', process: 'Process and wallets' },
     stances: { all: 'All stances', supports: 'Supports', opposes: 'Opposes', alternative: 'Alternative' },
     count: 'Showing {n} of {total} positions',
+    source: 'Source',
     cap: '"Supports" and "opposes" refer to that element of the Delving design, not to the whole upgrade. Names are as used on Delving Bitcoin.',
     items: {
       wuille_leaf: 'Switching off elliptic curves is much easier to reason about per script leaf than per opcode.',
@@ -183,7 +184,7 @@ window.PQ_I18N['en-US'] = {
       shehzan: 'A standalone secp256k1 leaf lets wallets migrate without new signing code; no break of secp256k1 has been shown.',
       roasbeef: 'Defends P-521 for HSM and hardware-wallet support, while flagging nonce-bias and BIP32 porting concerns.',
       weikeng: 'Supports P-521 as a newer curve; warns that multi-device stateful signing needs one leaf per device.',
-      carman_curve: 'Prefers a custom, larger "secp512k1-style" curve over a NIST curve.',
+      carman_curve: 'Asked why not use a custom curve such as secp512k1 rather than a NIST curve.',
       sanders: 'Early numbers suggest P-521 verification costs about 3.6× secp256k1 per byte.',
       wuille_trip: 'The Tripwire makes a later P-521 switch-off expected rather than confiscatory; an opt-in version would see too little adoption.',
       black: 'The mandatory Tripwire alone is reason not to migrate to the new output.',
@@ -194,12 +195,13 @@ window.PQ_I18N['en-US'] = {
       linus: 'Asked for a zero-knowledge proof of the claimed break; unverified emergency claims could be an attack on Bitcoin\'s social layer.',
       posner: 'Ship a first soft fork with only P2MR and SHRINCS; decide on curves later.',
       pyth: 'Activating in early 2027 is not serious, given the review, implementation and wallet work required.',
-      chow: 'Doubts a wallet restored from backup can safely use stateful signatures, which makes stateful mode "a penalty on self-custody".',
+      chow: 'Doubts a wallet restored from backup can safely use stateful signatures, and sees the stateful component as “essentially a penalty for self custody”.',
       bitgould: 'Static SHRINCS keys and signing counters could link spends and hurt privacy.',
       maredia_dec: 'Evan and Shehzan Maredia still ask for a secp256k1-only leaf. Pieter Wuille replied that the goal is to move off secp256k1.',
       zipkin: 'An even smaller start: a P-521-only output with no Tripwire and no SHRINCS, leaving post-quantum to a later fork.',
       gould_shared: 'A SHRINCS leaf shared across outputs could link spends and hurt privacy.',
-      poinsot_cache: 'Floated a signature cache to cap the validation time of large SHRINCS signatures.'
+      poinsot_cache: 'Floated a signature cache to cap the validation time of large SHRINCS signatures.',
+      zucco_urgency: '“I consider the sense of urgency entirely misguided, if not manufactured.” Explains why his ranking of the fat curves differs from Peter Zafonte’s article, weighing P-521’s weaknesses heavily.'
     }
   },
 
@@ -221,7 +223,7 @@ window.PQ_I18N['en-US'] = {
       title: 'LNP/BP · Maxim Orlovsky', meta: 'Delving Bitcoin, 9 and 11 Dec 2026 · see also @lnp_bp on X',
       flow: [['out', 'P2MR, one leaf version'], ['+'], ['pqc', 'SHRINCS check'], ['+'], ['ecc', 'Decaf448 Schnorr'], ['+'], ['ecc', 'secp256k1 rules kept']],
       blocks: [
-        { t: '"Simply Modernized Bitcoin Cryptography"', cls: 't-ecc', items: ['New P2MR output with a single leaf version (0xC0).', 'New SHRINCS check opcode, plus DECAF448ADD and DECAF448CHECK opcodes.', 'No Tripwire or other "safety wires": wallets decide what is safe.'] },
+        { t: '"Simply Modernized Bitcoin Cryptography"', cls: 't-ecc', items: ['New P2MR output with a single leaf version (0xC0).', 'New SHRINCS check opcode, plus DECAF448ADD and DECAF448CHECK opcodes.', 'No Tripwire or other <a href="https://delvingbitcoin.org/t/3459" rel="noopener noreferrer" target="_blank">“safety wires”</a>: wallets decide what is safe.'] },
         { t: 'P2ST BIP draft (Pay-to-Script-Tree)', cls: 't-out', items: ['A leaner rival to BIP-360: commits to a Merkle root of script leaves.', 'Drops the annex and the leaf-version byte; a plain Merkle path replaces the control block.', '10,000-byte limits, enough for worst-case SHRINCS. Script rules go in a companion "BIP-LeafScript".'] }
       ],
       note: 'Decaf448 is chosen as a non-NIST curve above 256 bits that still supports Schnorr multisig (MuSig, FROST).'
@@ -267,7 +269,6 @@ window.PQ_I18N['en-US'] = {
   curves: {
     eyebrow: 'Larger curves', title: 'The “fat curve” trade-offs',
     lead: '“Fat curves” are larger elliptic curves that could be added as a classical hedge in case secp256k1’s maths weakens. None of them resists a large quantum computer. Giacomo Zucco summarized the main candidates against four criteria, drawing on Peter Zafonte’s article of 14 Dec 2026.',
-    quote: 'I consider the sense of urgency entirely misguided, if not manufactured.', quoteWho: 'Giacomo Zucco, on X, 15 Dec 2026, explaining why his ranking differs from the article’s',
     option: 'Option', shrincsSub: 'hash-based, not a curve',
     cols: { backdoor: 'Backdoor resistance', wallet: 'Wallet composability', margin: 'Future-attack margin', deploy: 'Deployment readiness' },
     colsSub: { backdoor: 'no hidden weakness in the parameters', wallet: 'fit with BIP32, MuSig2, FROST, CISA', margin: 'resilience to unknown maths weaknesses', deploy: 'existing code, tooling, migration' },
@@ -281,12 +282,12 @@ window.PQ_I18N['en-US'] = {
       p521: { backdoor: 'NIST curve: the seed is now traced to a 1997 timestamp, but the base point and the discarded seeds are unexplained.', wallet: 'Linear, but its 521-bit order needs wider hashes for challenges, nonces and BIP32.', margin: 'Outside the K1 family.', deploy: 'Mature libraries, but no Bitcoin, MuSig2, FROST or CISA spec yet; about 3.6 times the validation cost per byte.' },
       shrincs: { backdoor: 'Hash-based: no curve parameters to choose.', wallet: 'No key tweaks, aggregation or threshold signing (except perhaps via ZK proofs).', margin: 'Rests only on hash security, already assumed by proof of work.', deploy: 'No hardware wallet support for stateful signing; stateless signatures are about 29 times larger than P-521.' }
     },
-    cap: 'Ratings are Giacomo Zucco’s own assessment (X, 15 Dec 2026), with criteria ordered by his priority from left to right, following the “primum non nocere” principle. Notes paraphrase his table and Peter Zafonte’s article. SHRINCS is not an elliptic curve and appears only for comparison. Green = strong, amber = mixed, red = weak.',
+    cap: 'Ratings are Giacomo Zucco’s own assessment (X, 15 Dec 2026), with criteria ordered by his priority from left to right, following the <a href="https://x.com/giacomozucco/status/2132799120066666537" rel="noopener noreferrer" target="_blank">“primum non nocere”</a> principle. Notes paraphrase his table and Peter Zafonte’s article. SHRINCS is not an elliptic curve and appears only for comparison. Green = strong, amber = mixed, red = weak.',
     numbersTitle: 'Key figures from Peter Zafonte’s article',
     numbers: [
       { t: 'Validation cost', p: 'P-521 costs about 3.6 times as much as secp256k1 per byte to validate. bk383 and bk511 are about 1.85 times cheaper per byte than P-521 at matched security.' },
       { t: 'Signature size', p: 'A stateless SHRINCS signature is about 29 times larger than a P-521 one, or 20 times a P-521 plus secp256k1 hybrid.' },
-      { t: 'P-521 provenance', p: 'Its seed came from drand48 seeded with a clock reading from 8 Aug 1997 (reproduced by Zafonte, checked by Filippo Valsorda). Its base point, and why roughly half the seeds passing every known test were discarded, remain unexplained.' },
+      { t: 'P-521 provenance', p: 'Its seed came from drand48 seeded with a clock reading from 8 Aug 1997 (first traced in October 2026 by Anthropic’s Frontier Red Team and checked by Filippo Valsorda; Zafonte reproduced it). Its base point, and why roughly half the seeds passing every known test were discarded, remain unexplained.' },
       { t: 'Decoder risk', p: 'RustCrypto’s ed448-goldilocks pre-release, with its range check removed, accepted 478 of 2,000 out-of-range keys in his test: the kind of gap that could split nodes.' },
       { t: 'bk383 and bk511', p: '4.9 billion checks against independent implementations found no wrong answer; one build setting leaked timing on arm64.' }
     ],
@@ -295,7 +296,7 @@ window.PQ_I18N['en-US'] = {
       { who: 'Giacomo Zucco', p: 'Puts the stability of the rules first. He gives little weight to Decaf448’s missing Bitcoin tooling and much weight to P-521’s unexplained provenance, and expects the article’s author to rank the criteria almost the other way round.' },
       { who: 'Peter Zafonte', p: 'Sees P-521 as the strongest transitional curve: outside secp256k1’s family, mature libraries, extra cost accepted. He finds the bk curves no hedge against a break of the K1 family and Decaf448 unfinished.' },
       { who: 'Maxim Orlovsky (reply)', p: 'If anything changes, Decaf448 is the best option, because deployment readiness is the one column that can be fixed. He says he is working on BIPs for it.' },
-      { who: 'Giacomo Zucco (follow-up)', p: 'Suspects SHRINCS might deserve “Mixed” for wallet composability with zero-knowledge techniques, but says he is not sure.' }
+      { who: 'Giacomo Zucco (follow-up)', p: 'Suspects SHRINCS might deserve <a href="https://x.com/giacomozucco/status/2132805401250873790" rel="noopener noreferrer" target="_blank">“Mixed”</a> for wallet composability with zero-knowledge techniques, but says he is not sure.' }
     ],
     viewsCap: 'Positions as stated on X and in the article on 14 and 15 Dec 2026. Zafonte also notes that Ed448-style keys cannot use BIP32 derivation; Zucco’s table rates the Decaf448 group itself as composable.'
   },
@@ -388,14 +389,16 @@ window.PQ_I18N['en-US'] = {
       lnHybrid: 'Delving Bitcoin: Hybrid Post Quantum Lightning Channels',
       shrincsSeed: 'Delving Bitcoin: Deriving SHRINCS keys from a BIP39 seed phrase',
       zafonte: 'Peter Zafonte · The fire alarm is ringing: what should Bitcoin do?',
-      zucco: 'Giacomo Zucco on X · fat-curve trade-offs table'
+      zucco: 'Giacomo Zucco on X · fat-curve trade-offs table',
+      anthropicSeeds: 'Anthropic Frontier Red Team · Origins of the NIST elliptic curve seeds'
     },
     logTitle: 'Update log',
     log: [
       { date: '2026-12-11', text: 'First edition: Delving design (incl. secp256k1 hybrid update), SHRINCS PR #2407, Hashcover, LNP/BP, two-phase approach, BIP-360/361.' },
       { date: '2026-12-14', text: 'Hashcover three-tier path (Delving t/3567); hybrid post-quantum Lightning channels (t/3575); SHRINCS seed derivation (t/3583); new Delving feedback from 11 to 13 Dec. Design and BIP statuses unchanged.' },
       { date: '2026-12-14', text: 'Added Ethan Heilman’s proposal for transaction compression with STARKs.' },
-      { date: '2026-12-15', text: 'New section on the “fat curve” trade-offs: Giacomo Zucco’s table and Peter Zafonte’s article.' }
+      { date: '2026-12-15', text: 'New section on the “fat curve” trade-offs: Giacomo Zucco’s table and Peter Zafonte’s article.' },
+      { date: '2026-12-15', text: 'Every direct quote now links to its source. Giacomo Zucco’s quote moved to Community feedback; Ava Chow’s quote corrected to her exact words; P-521 seed discovery credited to Anthropic’s Frontier Red Team.' }
     ]
   }
 };

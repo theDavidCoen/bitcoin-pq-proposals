@@ -60,7 +60,7 @@
       { id: 'shehzan', topic: 'curve', stance: 'opposes', who: 'shehzanmaredia' },
       { id: 'roasbeef', topic: 'curve', stance: 'supports', who: 'roasbeef' },
       { id: 'weikeng', topic: 'curve', stance: 'supports', who: 'weikengchen' },
-      { id: 'carman_curve', topic: 'curve', stance: 'alternative', who: 'benthecarman' },
+      { id: 'carman_curve', topic: 'curve', stance: 'alternative', who: 'benthecarman', src: 'https://delvingbitcoin.org/t/3338/9' },
       { id: 'sanders', topic: 'curve', stance: 'alternative', who: 'Greg Sanders' },
       { id: 'wuille_trip', topic: 'trip', stance: 'supports', who: 'Pieter Wuille' },
       { id: 'black', topic: 'trip', stance: 'opposes', who: 'Brandon Black' },
@@ -71,17 +71,20 @@
       { id: 'linus', topic: 'process', stance: 'opposes', who: 'Robin Linus' },
       { id: 'posner', topic: 'process', stance: 'alternative', who: 'Jesse Posner' },
       { id: 'pyth', topic: 'process', stance: 'opposes', who: 'pyth' },
-      { id: 'chow', topic: 'process', stance: 'opposes', who: 'Ava Chow' },
+      { id: 'chow', topic: 'process', stance: 'opposes', who: 'Ava Chow', src: 'https://delvingbitcoin.org/t/3338/113' },
       { id: 'bitgould', topic: 'process', stance: 'opposes', who: 'bitgould' },
-      { id: 'maredia_dec', topic: 'curve', stance: 'opposes', who: 'Evan Maredia, Shehzan Maredia' },
+      { id: 'maredia_dec', topic: 'curve', stance: 'opposes', who: 'Evan Maredia, Shehzan Maredia', src: 'https://delvingbitcoin.org/t/3338/186' },
       { id: 'zipkin', topic: 'process', stance: 'alternative', who: 'Matthew Zipkin' },
       { id: 'gould_shared', topic: 'process', stance: 'opposes', who: 'Dan Gould' },
-      { id: 'poinsot_cache', topic: 'process', stance: 'alternative', who: 'Antoine Poinsot' }
+      { id: 'poinsot_cache', topic: 'process', stance: 'alternative', who: 'Antoine Poinsot' },
+      { id: 'zucco_urgency', topic: 'curve', stance: 'opposes', who: 'Giacomo Zucco (X)', src: 'https://x.com/giacomozucco/status/2132799120066666537' }
     ],
     curves: {
       rows: ['secp', 'bk383', 'bk511', 'decaf', 'p521', 'shrincs'],
       cols: ['backdoor', 'wallet', 'margin', 'deploy'],
       // Giacomo Zucco's ratings (X, 15 Dec 2026): S = strong, M = mixed, W = weak, in column order.
+      // Source of each 'Two readings' card, in order.
+      viewSrc: ['https://x.com/giacomozucco/status/2132799120066666537', 'https://pzafonte.dev/blog/the-fire-alarm-is-ringing/', 'https://x.com/dr_orlovsky/status/2132803192123498800', 'https://x.com/giacomozucco/status/2132805401250873790'],
       rating: { secp: 'SSWS', bk383: 'MSMW', bk511: 'MSMW', decaf: 'SSSW', p521: 'WMSM', shrincs: 'SWSW' }
     },
     altTabs: ['hashcover', 'lnpbp', 'twophase', 'stark', 'more', 'bips'],
@@ -127,7 +130,8 @@
       ['lnHybrid', 'https://delvingbitcoin.org/t/3575'],
       ['shrincsSeed', 'https://delvingbitcoin.org/t/3583'],
       ['zafonte', 'https://pzafonte.dev/blog/the-fire-alarm-is-ringing/'],
-      ['zucco', 'https://x.com/giacomozucco/status/2132799120066666537']
+      ['zucco', 'https://x.com/giacomozucco/status/2132799120066666537'],
+      ['anthropicSeeds', 'https://www.anthropic.com/research/ecdsa-curve-origins']
     ],
     updated: '2026-12-15'
   };
@@ -404,9 +408,8 @@
       }).join('') + '</tr>';
     }).join('');
     var nums = t('curves.numbers').map(function (n) { return '<div class="card"><h4>' + n.t + '</h4><p>' + n.p + '</p></div>'; }).join('');
-    var views = t('curves.views').map(function (v) { return '<div class="card t-ecc"><h4>' + v.who + '</h4><p>' + v.p + '</p></div>'; }).join('');
+    var views = t('curves.views').map(function (v, i) { return '<div class="card t-ecc"><h4><a href="' + C.viewSrc[i] + '" rel="noopener noreferrer" target="_blank">' + v.who + '</a></h4><p>' + v.p + '</p></div>'; }).join('');
     return section('curves', '<p class="lead">' + t('curves.lead') + '</p>' +
-      '<blockquote class="quote" lang="en"><p>“' + t('curves.quote') + '”</p><cite>' + t('curves.quoteWho') + '</cite></blockquote>' +
       '<div class="tablewrap"><table class="cmp fat"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>' + cap(t('curves.cap')) +
       '<h3>' + t('curves.viewsTitle') + '</h3><div class="grid g2">' + views + '</div>' + cap(t('curves.viewsCap')) +
       '<h3>' + t('curves.numbersTitle') + '</h3><div class="grid g3">' + nums + '</div>');
@@ -430,7 +433,7 @@
     var el = $('#fbList');
     if (!el) return;
     el.innerHTML = list.map(function (f) {
-      return '<div class="fbi"><span class="who">' + f.who + '</span><div class="meta"><span class="st ' + f.stance + '">' + t('feedback.stances.' + f.stance) + '</span><span class="st topic">' + t('feedback.topics.' + f.topic) + '</span></div><p>' + t('feedback.items.' + f.id) + '</p></div>';
+      return '<div class="fbi"><span class="who">' + f.who + '</span><div class="meta"><span class="st ' + f.stance + '">' + t('feedback.stances.' + f.stance) + '</span><span class="st topic">' + t('feedback.topics.' + f.topic) + '</span></div><p>' + t('feedback.items.' + f.id) + (f.src ? ' <a class="src" href="' + f.src + '" rel="noopener noreferrer" target="_blank">' + t('feedback.source') + '</a>' : '') + '</p></div>';
     }).join('');
     $('#fbCount').textContent = t('feedback.count', { n: list.length, total: DATA.feedback.length });
     $all('[data-topic]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-topic') === state.topic); });
