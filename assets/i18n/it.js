@@ -164,7 +164,7 @@ window.PQ_I18N['it'] = {
 
   feedback: {
     eyebrow: 'Delving e oltre, 7-15 dic', title: 'Cosa dice la comunità',
-    lead: 'Filtra per argomento e posizione. Le posizioni sono parafrasate da post pubblici e potrebbero essere cambiate nel frattempo; le citazioni dirette rimandano alla fonte.',
+    lead: 'Filtra per argomento e posizione. Le posizioni sono parafrasate da post pubblici e potrebbero essere cambiate nel frattempo. Ogni scheda rimanda al post che riassume.',
     topicLabel: 'Argomento', stanceLabel: 'Posizione',
     topics: { all: 'Tutti gli argomenti', leaf: 'Leaf version', curve: 'P-521 vs secp256k1', trip: 'Tripwire', process: 'Processo e wallet' },
     stances: { all: 'Tutte le posizioni', supports: 'A favore', opposes: 'Contrario', alternative: 'Alternativa' },

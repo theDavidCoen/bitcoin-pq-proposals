@@ -164,7 +164,7 @@ window.PQ_I18N['es'] = {
 
   feedback: {
     eyebrow: 'Delving y más, 7-15 dic', title: 'Qué dice la comunidad',
-    lead: 'Filtra por tema y postura. Las posturas están parafraseadas de publicaciones públicas y pueden haber cambiado; las citas directas enlazan a su fuente.',
+    lead: 'Filtra por tema y postura. Las posturas están parafraseadas de publicaciones públicas y pueden haber cambiado. Cada tarjeta enlaza a la publicación que resume.',
     topicLabel: 'Tema', stanceLabel: 'Postura',
     topics: { all: 'Todos los temas', leaf: 'Leaf versions', curve: 'P-521 vs secp256k1', trip: 'Tripwire', process: 'Proceso y monederos' },
     stances: { all: 'Todas las posturas', supports: 'A favor', opposes: 'En contra', alternative: 'Alternativa' },

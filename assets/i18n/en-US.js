@@ -164,7 +164,7 @@ window.PQ_I18N['en-US'] = {
 
   feedback: {
     eyebrow: 'Delving and beyond, 7 to 15 Dec', title: 'What the community is saying',
-    lead: 'Filter by topic and stance. Positions are paraphrased from public posts and may have evolved since; direct quotes link to their source.',
+    lead: 'Filter by topic and stance. Positions are paraphrased from public posts and may have evolved since. Each card links to the post it summarizes.',
     topicLabel: 'Topic', stanceLabel: 'Stance',
     topics: { all: 'All topics', leaf: 'Leaf versions', curve: 'P-521 vs secp256k1', trip: 'Tripwire', process: 'Process and wallets' },
     stances: { all: 'All stances', supports: 'Supports', opposes: 'Opposes', alternative: 'Alternative' },
