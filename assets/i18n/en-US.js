@@ -241,7 +241,7 @@ window.PQ_I18N['en-US'] = {
         { t: 'Signature aggregation', cls: 't-pqc', p: 'Users sign independently. For transactions using the new format, a miner replaces the individual post-quantum signatures in a block with one <b>STARK</b> proving that all of them are valid. Nodes verify the proof.' },
         { t: 'One input and two outputs', cls: 't-out', p: 'Heilman assumes 2 bytes for a compressed input reference and 37 per output, giving <b>2 + 2 × 37 = 76 bytes</b>. This estimate excludes the shared proof and gives no virtual size (vB) for calculating fees.' },
         { t: 'Relay and mining costs', p: 'Larger signatures leave more room for savings on chain. Nodes may still relay full transactions, and slow proof generation could favor larger miners.' },
-        { t: 'CoinJoin', p: 'A fee reduction for combining payments in one transaction could encourage CoinJoin. A miner can also prove separate payments together, leaving the links between inputs and outputs visible.' }
+        { t: 'CoinJoin', p: 'Users could combine payments in non-interactive CoinJoins before sending them, which could add privacy together with payjoin techniques such as receiver-side batching. Splitting into many separate CoinJoins would reduce that benefit.' }
       ]
     },
     more: {

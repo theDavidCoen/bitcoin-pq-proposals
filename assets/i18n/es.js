@@ -241,7 +241,7 @@ window.PQ_I18N['es'] = {
         { t: 'Agregación de firmas', cls: 't-pqc', p: 'Los usuarios firman de forma independiente. Para las transacciones del nuevo formato, el minero sustituye las firmas poscuánticas individuales del bloque por una sola prueba <b>STARK</b> que demuestra la validez de todas ellas. Los nodos verifican la prueba.' },
         { t: 'Un input y dos outputs', cls: 't-out', p: 'Heilman supone 2 bytes para la referencia comprimida del input y 37 por cada output, lo que suma <b>2 + 2 × 37 = 76 bytes</b>. La estimación excluye la prueba compartida y no indica el tamaño virtual (vB) necesario para calcular las comisiones.' },
         { t: 'Costes de propagación y minería', p: 'Cuanto mayores sean las firmas, más espacio se podría ahorrar en la cadena. Los nodos podrían seguir transmitiendo las transacciones completas. Si generar la prueba lleva mucho tiempo, los grandes mineros podrían tener ventaja.' },
-        { t: 'CoinJoin', p: 'Un descuento en las comisiones por agrupar pagos en una transacción podría incentivar el uso de CoinJoin. El minero también puede generar una sola prueba para pagos separados y dejar visibles los vínculos entre inputs y outputs.' }
+        { t: 'CoinJoin', p: 'Los usuarios podrían combinar pagos en CoinJoins no interactivos antes de enviarlos, lo que podría aportar privacidad junto con técnicas de payjoin como el agrupamiento de pagos del lado del receptor. Fragmentarlos en muchos CoinJoins separados reduciría esa ventaja.' }
       ]
     },
     more: {

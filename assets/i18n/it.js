@@ -241,7 +241,7 @@ window.PQ_I18N['it'] = {
         { t: 'Aggregazione delle firme', cls: 't-pqc', p: 'Gli utenti firmano in modo indipendente. Per le transazioni nel nuovo formato, il miner sostituisce le singole firme post-quantistiche del blocco con un’unica prova <b>STARK</b> che ne dimostra la validità. I nodi verificano la prova.' },
         { t: 'Un input e due output', cls: 't-out', p: 'Heilman ipotizza 2 byte per il riferimento compresso dell’input e 37 per ogni output, per un totale di <b>2 + 2 × 37 = 76 byte</b>. La stima esclude la prova condivisa e non indica la dimensione virtuale (vB) necessaria per calcolare le commissioni.' },
         { t: 'Costi di propagazione e mining', p: 'Più grandi sono le firme, maggiore è lo spazio che si può risparmiare sulla blockchain. I nodi potrebbero comunque dover trasmettere le transazioni complete. Se generare la prova richiedesse molto tempo, i miner più grandi ne sarebbero avvantaggiati.' },
-        { t: 'CoinJoin', p: 'Commissioni più basse per chi riunisce più pagamenti in una sola transazione potrebbero incentivare i CoinJoin. Il miner può anche generare una prova unica per pagamenti separati, lasciando visibili i legami tra input e output.' }
+        { t: 'CoinJoin', p: 'Gli utenti potrebbero riunire i pagamenti in CoinJoin non interattivi prima di inviarli, con un possibile guadagno di privacy se usati insieme a tecniche payjoin come il batching dei pagamenti lato destinatario. Frammentarli in molti CoinJoin separati ridurrebbe questo vantaggio.' }
       ]
     },
     more: {
