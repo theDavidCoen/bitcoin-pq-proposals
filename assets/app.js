@@ -19,7 +19,8 @@
       { id: 'dec8', date: '2026-12-08', end: '2026-12-11' },
       { id: 'dec9', date: '2026-12-09' },
       { id: 'dec10', date: '2026-12-10' },
-      { id: 'dec11', date: '2026-12-11' }
+      { id: 'dec11', date: '2026-12-11' },
+      { id: 'dec12', date: '2026-12-12' }
     ],
     exposure: [
       { id: 'p2tr', level: 'high' },
@@ -71,7 +72,11 @@
       { id: 'posner', topic: 'process', stance: 'alternative', who: 'Jesse Posner' },
       { id: 'pyth', topic: 'process', stance: 'opposes', who: 'pyth' },
       { id: 'chow', topic: 'process', stance: 'opposes', who: 'Ava Chow' },
-      { id: 'bitgould', topic: 'process', stance: 'opposes', who: 'bitgould' }
+      { id: 'bitgould', topic: 'process', stance: 'opposes', who: 'bitgould' },
+      { id: 'maredia_dec', topic: 'curve', stance: 'opposes', who: 'Evan Maredia, Shehzan Maredia' },
+      { id: 'zipkin', topic: 'process', stance: 'alternative', who: 'Matthew Zipkin' },
+      { id: 'gould_shared', topic: 'process', stance: 'opposes', who: 'Dan Gould' },
+      { id: 'poinsot_cache', topic: 'process', stance: 'alternative', who: 'Antoine Poinsot' }
     ],
     altTabs: ['hashcover', 'lnpbp', 'twophase', 'stark', 'more', 'bips'],
     compare: {
@@ -111,7 +116,10 @@
       ['optech', 'https://bitcoinops.org/en/newsletters/2026/12/11/'],
       ['teeth', 'https://groups.google.com/g/bitcoindev/c/aWYtPLVPZ3U'],
       ['bip360', 'https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki'],
-      ['bip361', 'https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki']
+      ['bip361', 'https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki'],
+      ['threeTier', 'https://delvingbitcoin.org/t/3567'],
+      ['lnHybrid', 'https://delvingbitcoin.org/t/3575'],
+      ['shrincsSeed', 'https://delvingbitcoin.org/t/3583']
     ],
     updated: '2026-12-14'
   };
