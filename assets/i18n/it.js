@@ -17,7 +17,7 @@ window.PQ_I18N['it'] = {
     source: 'Codice su GitHub',
     toc: {
       overview: 'Panoramica', why: 'Perché aggiornare', delving: 'Il design di Delving', shrincs: 'Firme SHRINCS',
-      tripwire: 'Curve e Tripwire', feedback: 'Reazioni della comunità', alternatives: 'Alternative',
+      tripwire: 'Curve e Tripwire', curves: 'Curve “grasse”', feedback: 'Reazioni della comunità', alternatives: 'Alternative',
       compare: 'Confronto', you: 'Cosa cambia per te', glossary: 'Glossario e fonti'
     }
   },
@@ -264,6 +264,42 @@ window.PQ_I18N['it'] = {
     }
   },
 
+  curves: {
+    eyebrow: 'Curve più grandi', title: 'I compromessi delle “curve grasse”',
+    lead: 'Le “curve grasse” (fat curves) sono curve ellittiche più grandi che si potrebbero aggiungere come copertura classica nel caso la matematica di secp256k1 si indebolisca. Nessuna resiste a un grande computer quantistico. Giacomo Zucco ha riassunto le principali candidate secondo quattro criteri, partendo dall’articolo di Peter Zafonte del 14 dic 2026.',
+    quote: 'I consider the sense of urgency entirely misguided, if not manufactured.', quoteWho: 'Giacomo Zucco su X, 15 dic 2026, spiegando perché la sua classifica differisce da quella dell’articolo (“Considero il senso di urgenza del tutto fuori luogo, se non costruito ad arte”)',
+    option: 'Opzione', shrincsSub: 'basato su hash, non è una curva',
+    cols: { backdoor: 'Resistenza a backdoor', wallet: 'Componibilità nei wallet', margin: 'Margine contro attacchi futuri', deploy: 'Prontezza al deployment' },
+    colsSub: { backdoor: 'nessuna debolezza nascosta nei parametri', wallet: 'compatibilità con BIP32, MuSig2, FROST, CISA', margin: 'resistenza a debolezze matematiche ignote', deploy: 'codice, strumenti, migrazione esistenti' },
+    rows: { secp: 'secp256k1', bk383: 'bk383', bk511: 'bk511', decaf: 'Decaf448', p521: 'P-521', shrincs: 'SHRINCS' },
+    rating: { S: 'Forte', M: 'Misto', W: 'Debole' },
+    cells: {
+      secp: { backdoor: 'Costanti rigide, nessun seed da spiegare.', wallet: 'Gruppo di ordine primo: BIP32, MuSig2, FROST e CISA funzionano tutti.', margin: 'Struttura “K1” in più, il discriminante CM più piccolo possibile.', deploy: 'Già in Bitcoin; libsecp256k1 è il codice più revisionato.' },
+      bk383: { backdoor: 'Parametri nuovi, ancora senza crittoanalisi pubblicata.', wallet: 'Stesso gruppo di ordine primo, adatto a Schnorr, di secp256k1.', margin: 'Stessa famiglia K1, ma un gruppo molto più grande.', deploy: 'Codice nuovo: molto testato in modo incrociato, non ancora revisionato in modo indipendente.' },
+      bk511: { backdoor: 'Parametri nuovi, ancora senza crittoanalisi pubblicata.', wallet: 'Stesso gruppo di ordine primo, adatto a Schnorr, di secp256k1.', margin: 'Stessa famiglia K1, ma un gruppo molto più grande.', deploy: 'Codice nuovo: molto testato in modo incrociato, non ancora revisionato in modo indipendente.' },
+      decaf: { backdoor: 'Parametri rigidi, non NIST (Curve448).', wallet: 'Gruppo di ordine primo, quindi la linearità di Schnorr regge.', margin: 'Fuori dalla famiglia K1.', deploy: 'Nessuno schema di firma né strumenti per Bitcoin; casi limite del decoder potrebbero dividere il consenso.' },
+      p521: { backdoor: 'Curva NIST: il seed ora risale a un timestamp del 1997, ma punto base e seed scartati restano senza spiegazione.', wallet: 'Lineare, ma l’ordine a 521 bit richiede hash più ampi per challenge, nonce e BIP32.', margin: 'Fuori dalla famiglia K1.', deploy: 'Librerie mature, ma nessuna specifica per Bitcoin, MuSig2, FROST o CISA; circa 3,6 volte il costo di validazione per byte.' },
+      shrincs: { backdoor: 'Basato su hash: nessun parametro di curva da scegliere.', wallet: 'Niente tweak delle chiavi, aggregazione o firme a soglia (salvo forse con prove ZK).', margin: 'Si basa solo sulla sicurezza degli hash, già presupposta dalla proof of work.', deploy: 'Nessun hardware wallet supporta la firma stateful; le firme stateless sono circa 29 volte più grandi di P-521.' }
+    },
+    cap: 'I giudizi sono la valutazione personale di Giacomo Zucco (X, 15 dic 2026), con i criteri ordinati da sinistra a destra secondo la sua priorità, seguendo il principio “primum non nocere”. Le note parafrasano la sua tabella e l’articolo di Peter Zafonte. SHRINCS non è una curva ellittica ed è incluso solo per confronto. Verde = forte, ambra = misto, rosso = debole.',
+    numbersTitle: 'Dati chiave dall’articolo di Peter Zafonte',
+    numbers: [
+      { t: 'Costo di validazione', p: 'P-521 costa circa 3,6 volte secp256k1 per byte da validare. bk383 e bk511 costano circa 1,85 volte meno di P-521 per byte, a pari sicurezza.' },
+      { t: 'Dimensione delle firme', p: 'Una firma SHRINCS stateless è circa 29 volte più grande di una P-521, o 20 volte un ibrido P-521 più secp256k1.' },
+      { t: 'Provenienza di P-521', p: 'Il seed viene da drand48 inizializzato con un orario dell’8 ago 1997 (riprodotto da Zafonte, verificato da Filippo Valsorda). Il punto base, e il motivo per cui circa metà dei seed che passavano ogni test noto fu scartata, restano senza spiegazione.' },
+      { t: 'Rischio del decoder', p: 'La pre-release di ed448-goldilocks di RustCrypto, senza il controllo di intervallo, ha accettato 478 chiavi fuori intervallo su 2.000 nel suo test: il tipo di falla che potrebbe dividere i nodi.' },
+      { t: 'bk383 e bk511', p: '4,9 miliardi di controlli contro implementazioni indipendenti non hanno trovato risposte errate; una configurazione di build ha rivelato tempi di esecuzione su arm64.' }
+    ],
+    viewsTitle: 'Due letture della stessa tabella',
+    views: [
+      { who: 'Giacomo Zucco', p: 'Mette al primo posto la stabilità delle regole. Dà poco peso alla mancanza di strumenti Bitcoin per Decaf448 e molto peso alla provenienza non spiegata di P-521, e si aspetta che l’autore dell’articolo ordini i criteri quasi al contrario.' },
+      { who: 'Peter Zafonte', p: 'Vede P-521 come la curva di transizione più solida: fuori dalla famiglia di secp256k1, librerie mature, costo extra accettato. Ritiene le curve bk nessuna copertura contro una rottura della famiglia K1 e Decaf448 incompleta.' },
+      { who: 'Maxim Orlovsky (risposta)', p: 'Se si cambia qualcosa, Decaf448 è l’opzione migliore, perché la prontezza al deployment è l’unica colonna che si può sistemare. Dice di lavorare a BIP per questo.' },
+      { who: 'Giacomo Zucco (seguito)', p: 'Sospetta che SHRINCS meriti “Misto” per la componibilità nei wallet grazie a tecniche zero-knowledge, ma dice di non esserne sicuro.' }
+    ],
+    viewsCap: 'Posizioni espresse su X e nell’articolo il 14 e 15 dic 2026. Zafonte nota anche che le chiavi in stile Ed448 non possono usare la derivazione BIP32; la tabella di Zucco valuta componibile il gruppo Decaf448 in sé.'
+  },
+
   compare: {
     eyebrow: 'Fianco a fianco', title: 'Le proposte a confronto',
     lead: 'Scegli cosa conta per te per evidenziare i design che hanno quella caratteristica. È un filtro, non una raccomandazione.',
@@ -317,6 +353,8 @@ window.PQ_I18N['it'] = {
       ['Leaf version', 'Un\'etichetta che dice ai nodi quale insieme di regole si applica a una foglia.'],
       ['SHRINCS', 'Uno schema di firma basato su hash per Bitcoin ("Shrunken SPHINCS"), che si affida solo a SHA-256.'],
       ['STARK', 'Una prova crittografica che permette di verificare un calcolo senza ripeterlo. Nella compressione non interattiva delle transazioni (NTC), il calcolo verifica la validità di molte firme.'],
+      ['Curva grassa (fat curve)', 'Nome informale per una curva ellittica più grande di secp256k1, proposta come copertura classica. Non protegge dai computer quantistici.'],
+      ['Decaf448', 'Un gruppo di ordine primo costruito su Curve448 (RFC 9496), proposto da LNP/BP come curva più grande per Bitcoin.'],
       ['Stateful / stateless', 'La firma stateful richiede un contatore ma è piccola; quella stateless non ne ha bisogno ma è più grande.'],
       ['Ibrido', 'Una spesa che richiede due o tre tipi di firma diversi insieme.'],
       ['P-521', 'La più grande curva ellittica standard del NIST su campo primo.'],
@@ -348,13 +386,16 @@ window.PQ_I18N['it'] = {
       bip361: 'BIP-361: Post Quantum Migration and Legacy Signature Sunset',
       threeTier: 'Delving Bitcoin: Hashcover and beyond, a three-tier path',
       lnHybrid: 'Delving Bitcoin: Hybrid Post Quantum Lightning Channels',
-      shrincsSeed: 'Delving Bitcoin: Deriving SHRINCS keys from a BIP39 seed phrase'
+      shrincsSeed: 'Delving Bitcoin: Deriving SHRINCS keys from a BIP39 seed phrase',
+      zafonte: 'Peter Zafonte · The fire alarm is ringing: what should Bitcoin do?',
+      zucco: 'Giacomo Zucco su X · tabella dei compromessi delle curve grasse'
     },
     logTitle: 'Registro degli aggiornamenti',
     log: [
       { date: '2026-12-11', text: 'Prima edizione: design di Delving (con l\'aggiunta degli ibridi secp256k1), PR SHRINCS #2407, Hashcover, LNP/BP, approccio in due fasi, BIP-360/361.' },
       { date: '2026-12-14', text: 'Percorso in tre livelli di Hashcover (Delving t/3567); canali Lightning ibridi post-quantistici (t/3575); derivazione delle chiavi SHRINCS da seed (t/3583); nuovi commenti su Delving dall\'11 al 13 dic. Stato del design e dei BIP invariato.' },
-      { date: '2026-12-14', text: 'Aggiunta la proposta di Ethan Heilman sulla compressione delle transazioni con prove STARK.' }
+      { date: '2026-12-14', text: 'Aggiunta la proposta di Ethan Heilman sulla compressione delle transazioni con prove STARK.' },
+      { date: '2026-12-15', text: 'Nuova sezione sui compromessi delle “curve grasse”: la tabella di Giacomo Zucco e l’articolo di Peter Zafonte.' }
     ]
   }
 };

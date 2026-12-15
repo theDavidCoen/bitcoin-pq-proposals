@@ -12,7 +12,7 @@
   /* ---------- Language-independent data ---------- */
 
   var DATA = {
-    sections: ['overview', 'why', 'delving', 'shrincs', 'tripwire', 'feedback', 'alternatives', 'compare', 'you', 'glossary'],
+    sections: ['overview', 'why', 'delving', 'shrincs', 'tripwire', 'curves', 'feedback', 'alternatives', 'compare', 'you', 'glossary'],
     timeline: [
       { id: 'dec3', date: '2026-12-03' },
       { id: 'dec7', date: '2026-12-07' },
@@ -78,6 +78,12 @@
       { id: 'gould_shared', topic: 'process', stance: 'opposes', who: 'Dan Gould' },
       { id: 'poinsot_cache', topic: 'process', stance: 'alternative', who: 'Antoine Poinsot' }
     ],
+    curves: {
+      rows: ['secp', 'bk383', 'bk511', 'decaf', 'p521', 'shrincs'],
+      cols: ['backdoor', 'wallet', 'margin', 'deploy'],
+      // Giacomo Zucco's ratings (X, 15 Dec 2026): S = strong, M = mixed, W = weak, in column order.
+      rating: { secp: 'SSWS', bk383: 'MSMW', bk511: 'MSMW', decaf: 'SSSW', p521: 'WMSM', shrincs: 'SWSW' }
+    },
     altTabs: ['hashcover', 'lnpbp', 'twophase', 'stark', 'more', 'bips'],
     compare: {
       cols: ['delving', 'hashcover', 'lnpbp', 'twophase', 'bips'],
@@ -119,9 +125,11 @@
       ['bip361', 'https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki'],
       ['threeTier', 'https://delvingbitcoin.org/t/3567'],
       ['lnHybrid', 'https://delvingbitcoin.org/t/3575'],
-      ['shrincsSeed', 'https://delvingbitcoin.org/t/3583']
+      ['shrincsSeed', 'https://delvingbitcoin.org/t/3583'],
+      ['zafonte', 'https://pzafonte.dev/blog/the-fire-alarm-is-ringing/'],
+      ['zucco', 'https://x.com/giacomozucco/status/2132799120066666537']
     ],
-    updated: '2026-12-14'
+    updated: '2026-12-15'
   };
 
   /* ---------- State ---------- */
@@ -383,6 +391,26 @@
     if (next) next.disabled = state.sim >= 4;
   }
 
+  function renderCurves() {
+    var C = DATA.curves, tone = { S: 'y', M: 'm', W: 'n' };
+    var head = '<tr><th scope="col">' + t('curves.option') + '</th>' + C.cols.map(function (c) {
+      return '<th scope="col">' + t('curves.cols.' + c) + '<span class="sub">' + t('curves.colsSub.' + c) + '</span></th>';
+    }).join('') + '</tr>';
+    var body = C.rows.map(function (r) {
+      var sub = r === 'shrincs' ? '<span class="sub">' + t('curves.shrincsSub') + '</span>' : '';
+      return '<tr><th scope="row">' + t('curves.rows.' + r) + sub + '</th>' + C.cols.map(function (c, i) {
+        var k = C.rating[r].charAt(i);
+        return '<td class="' + tone[k] + '"><b>' + t('curves.rating.' + k) + '</b><br>' + t('curves.cells.' + r + '.' + c) + '</td>';
+      }).join('') + '</tr>';
+    }).join('');
+    var nums = t('curves.numbers').map(function (n) { return '<div class="card"><h4>' + n.t + '</h4><p>' + n.p + '</p></div>'; }).join('');
+    var views = t('curves.views').map(function (v) { return '<div class="card t-ecc"><h4>' + v.who + '</h4><p>' + v.p + '</p></div>'; }).join('');
+    return section('curves', '<p class="lead">' + t('curves.lead') + '</p>' +
+      '<blockquote class="quote" lang="en"><p>“' + t('curves.quote') + '”</p><cite>' + t('curves.quoteWho') + '</cite></blockquote>' +
+      '<div class="tablewrap"><table class="cmp fat"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>' + cap(t('curves.cap')) +
+      '<h3>' + t('curves.viewsTitle') + '</h3><div class="grid g2">' + views + '</div>' + cap(t('curves.viewsCap')) +
+      '<h3>' + t('curves.numbersTitle') + '</h3><div class="grid g3">' + nums + '</div>');
+  }
   function renderFeedback() {
     var topics = ['all', 'leaf', 'curve', 'trip', 'process'].map(function (k) {
       return '<button type="button" class="chipbtn" data-topic="' + k + '" aria-pressed="' + (state.topic === k) + '">' + t('feedback.topics.' + k) + '</button>';
@@ -533,7 +561,7 @@
       return '<li><a href="#' + id + '" data-toc="' + id + '">' + t('ui.toc.' + id) + '</a></li>';
     }).join('') + '</ol>';
 
-    $('#main').innerHTML = renderOverview() + renderWhy() + renderDelving() + renderShrincs() + renderTripwire() +
+    $('#main').innerHTML = renderOverview() + renderWhy() + renderDelving() + renderShrincs() + renderTripwire() + renderCurves() +
       renderFeedback() + renderAlternatives() + renderCompare() + renderYou() + renderGlossary();
 
     $('#foot').innerHTML = '<span>' + t('ui.footer', { date: fmtDate(DATA.updated) }) + '</span><span>' + t('ui.license') + ' · <a href="https://github.com/theDavidCoen/bitcoin-pq-proposals" rel="noopener noreferrer">' + t('ui.source') + '</a></span>';

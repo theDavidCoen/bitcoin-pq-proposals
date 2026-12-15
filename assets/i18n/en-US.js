@@ -17,7 +17,7 @@ window.PQ_I18N['en-US'] = {
     source: 'Source on GitHub',
     toc: {
       overview: 'Overview', why: 'Why upgrade', delving: 'The Delving design', shrincs: 'SHRINCS signatures',
-      tripwire: 'Curves and Tripwire', feedback: 'Community feedback', alternatives: 'Alternatives',
+      tripwire: 'Curves and Tripwire', curves: 'Fat curves', feedback: 'Community feedback', alternatives: 'Alternatives',
       compare: 'Comparison', you: 'What it means for you', glossary: 'Glossary and sources'
     }
   },
@@ -264,6 +264,42 @@ window.PQ_I18N['en-US'] = {
     }
   },
 
+  curves: {
+    eyebrow: 'Larger curves', title: 'The “fat curve” trade-offs',
+    lead: '“Fat curves” are larger elliptic curves that could be added as a classical hedge in case secp256k1’s maths weakens. None of them resists a large quantum computer. Giacomo Zucco summarized the main candidates against four criteria, drawing on Peter Zafonte’s article of 14 Dec 2026.',
+    quote: 'I consider the sense of urgency entirely misguided, if not manufactured.', quoteWho: 'Giacomo Zucco, on X, 15 Dec 2026, explaining why his ranking differs from the article’s',
+    option: 'Option', shrincsSub: 'hash-based, not a curve',
+    cols: { backdoor: 'Backdoor resistance', wallet: 'Wallet composability', margin: 'Future-attack margin', deploy: 'Deployment readiness' },
+    colsSub: { backdoor: 'no hidden weakness in the parameters', wallet: 'fit with BIP32, MuSig2, FROST, CISA', margin: 'resilience to unknown maths weaknesses', deploy: 'existing code, tooling, migration' },
+    rows: { secp: 'secp256k1', bk383: 'bk383', bk511: 'bk511', decaf: 'Decaf448', p521: 'P-521', shrincs: 'SHRINCS' },
+    rating: { S: 'Strong', M: 'Mixed', W: 'Weak' },
+    cells: {
+      secp: { backdoor: 'Rigid constants, no seed to explain.', wallet: 'Prime-order group: BIP32, MuSig2, FROST and CISA all work.', margin: 'Extra “K1” structure, the smallest possible CM discriminant.', deploy: 'Already in Bitcoin; libsecp256k1 is the most reviewed code.' },
+      bk383: { backdoor: 'New parameters with no published cryptanalysis yet.', wallet: 'Same Schnorr-friendly prime-order group as secp256k1.', margin: 'Same K1 family, but a much larger group.', deploy: 'New code: heavily cross-tested, not yet independently reviewed.' },
+      bk511: { backdoor: 'New parameters with no published cryptanalysis yet.', wallet: 'Same Schnorr-friendly prime-order group as secp256k1.', margin: 'Same K1 family, but a much larger group.', deploy: 'New code: heavily cross-tested, not yet independently reviewed.' },
+      decaf: { backdoor: 'Rigid, non-NIST parameters (Curve448).', wallet: 'Prime-order group, so Schnorr-style linearity holds.', margin: 'Outside the K1 family.', deploy: 'No Bitcoin signature scheme or tooling yet; decoder edge cases could split consensus.' },
+      p521: { backdoor: 'NIST curve: the seed is now traced to a 1997 timestamp, but the base point and the discarded seeds are unexplained.', wallet: 'Linear, but its 521-bit order needs wider hashes for challenges, nonces and BIP32.', margin: 'Outside the K1 family.', deploy: 'Mature libraries, but no Bitcoin, MuSig2, FROST or CISA spec yet; about 3.6 times the validation cost per byte.' },
+      shrincs: { backdoor: 'Hash-based: no curve parameters to choose.', wallet: 'No key tweaks, aggregation or threshold signing (except perhaps via ZK proofs).', margin: 'Rests only on hash security, already assumed by proof of work.', deploy: 'No hardware wallet support for stateful signing; stateless signatures are about 29 times larger than P-521.' }
+    },
+    cap: 'Ratings are Giacomo Zucco’s own assessment (X, 15 Dec 2026), with criteria ordered by his priority from left to right, following the “primum non nocere” principle. Notes paraphrase his table and Peter Zafonte’s article. SHRINCS is not an elliptic curve and appears only for comparison. Green = strong, amber = mixed, red = weak.',
+    numbersTitle: 'Key figures from Peter Zafonte’s article',
+    numbers: [
+      { t: 'Validation cost', p: 'P-521 costs about 3.6 times as much as secp256k1 per byte to validate. bk383 and bk511 are about 1.85 times cheaper per byte than P-521 at matched security.' },
+      { t: 'Signature size', p: 'A stateless SHRINCS signature is about 29 times larger than a P-521 one, or 20 times a P-521 plus secp256k1 hybrid.' },
+      { t: 'P-521 provenance', p: 'Its seed came from drand48 seeded with a clock reading from 8 Aug 1997 (reproduced by Zafonte, checked by Filippo Valsorda). Its base point, and why roughly half the seeds passing every known test were discarded, remain unexplained.' },
+      { t: 'Decoder risk', p: 'RustCrypto’s ed448-goldilocks pre-release, with its range check removed, accepted 478 of 2,000 out-of-range keys in his test: the kind of gap that could split nodes.' },
+      { t: 'bk383 and bk511', p: '4.9 billion checks against independent implementations found no wrong answer; one build setting leaked timing on arm64.' }
+    ],
+    viewsTitle: 'Two readings of the same table',
+    views: [
+      { who: 'Giacomo Zucco', p: 'Puts the stability of the rules first. He gives little weight to Decaf448’s missing Bitcoin tooling and much weight to P-521’s unexplained provenance, and expects the article’s author to rank the criteria almost the other way round.' },
+      { who: 'Peter Zafonte', p: 'Sees P-521 as the strongest transitional curve: outside secp256k1’s family, mature libraries, extra cost accepted. He finds the bk curves no hedge against a break of the K1 family and Decaf448 unfinished.' },
+      { who: 'Maxim Orlovsky (reply)', p: 'If anything changes, Decaf448 is the best option, because deployment readiness is the one column that can be fixed. He says he is working on BIPs for it.' },
+      { who: 'Giacomo Zucco (follow-up)', p: 'Suspects SHRINCS might deserve “Mixed” for wallet composability with zero-knowledge techniques, but says he is not sure.' }
+    ],
+    viewsCap: 'Positions as stated on X and in the article on 14 and 15 Dec 2026. Zafonte also notes that Ed448-style keys cannot use BIP32 derivation; Zucco’s table rates the Decaf448 group itself as composable.'
+  },
+
   compare: {
     eyebrow: 'Side by side', title: 'How the proposals compare',
     lead: 'Pick what matters to you to highlight which designs have that property. This is a filter, not a recommendation.',
@@ -317,6 +353,8 @@ window.PQ_I18N['en-US'] = {
       ['Leaf version', 'A tag that tells nodes which rule set applies to a leaf.'],
       ['SHRINCS', 'A hash-based signature scheme for Bitcoin ("Shrunken SPHINCS"), relying only on SHA-256.'],
       ['STARK', 'A cryptographic proof that lets someone check a computation without repeating it. In non-interactive transaction compression (NTC), the computation checks many signatures.'],
+      ['Fat curve', 'Informal name for an elliptic curve larger than secp256k1, proposed as a classical hedge. It does not protect against quantum computers.'],
+      ['Decaf448', 'A prime-order group built on Curve448 (RFC 9496), proposed by LNP/BP as Bitcoin’s larger curve.'],
       ['Stateful / stateless', 'Stateful signing needs a counter but gives small signatures; stateless needs no counter but is larger.'],
       ['Hybrid', 'A spend that requires two or three different signature types at once.'],
       ['P-521', 'The largest standard NIST prime-field elliptic curve.'],
@@ -348,13 +386,16 @@ window.PQ_I18N['en-US'] = {
       bip361: 'BIP-361: Post Quantum Migration and Legacy Signature Sunset',
       threeTier: 'Delving Bitcoin: Hashcover and beyond, a three-tier path',
       lnHybrid: 'Delving Bitcoin: Hybrid Post Quantum Lightning Channels',
-      shrincsSeed: 'Delving Bitcoin: Deriving SHRINCS keys from a BIP39 seed phrase'
+      shrincsSeed: 'Delving Bitcoin: Deriving SHRINCS keys from a BIP39 seed phrase',
+      zafonte: 'Peter Zafonte · The fire alarm is ringing: what should Bitcoin do?',
+      zucco: 'Giacomo Zucco on X · fat-curve trade-offs table'
     },
     logTitle: 'Update log',
     log: [
       { date: '2026-12-11', text: 'First edition: Delving design (incl. secp256k1 hybrid update), SHRINCS PR #2407, Hashcover, LNP/BP, two-phase approach, BIP-360/361.' },
       { date: '2026-12-14', text: 'Hashcover three-tier path (Delving t/3567); hybrid post-quantum Lightning channels (t/3575); SHRINCS seed derivation (t/3583); new Delving feedback from 11 to 13 Dec. Design and BIP statuses unchanged.' },
-      { date: '2026-12-14', text: 'Added Ethan Heilman’s proposal for transaction compression with STARKs.' }
+      { date: '2026-12-14', text: 'Added Ethan Heilman’s proposal for transaction compression with STARKs.' },
+      { date: '2026-12-15', text: 'New section on the “fat curve” trade-offs: Giacomo Zucco’s table and Peter Zafonte’s article.' }
     ]
   }
 };
