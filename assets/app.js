@@ -20,7 +20,8 @@
       { id: 'dec9', date: '2026-12-09' },
       { id: 'dec10', date: '2026-12-10' },
       { id: 'dec11', date: '2026-12-11' },
-      { id: 'dec12', date: '2026-12-12' }
+      { id: 'dec12', date: '2026-12-12' },
+      { id: 'dec15', date: '2026-12-15' }
     ],
     exposure: [
       { id: 'p2tr', level: 'high' },
@@ -133,7 +134,7 @@
       ['zucco', 'https://x.com/giacomozucco/status/2132799120066666537'],
       ['anthropicSeeds', 'https://www.anthropic.com/research/ecdsa-curve-origins']
     ],
-    updated: '2026-12-15'
+    updated: '2026-12-17'
   };
 
   /* ---------- State ---------- */

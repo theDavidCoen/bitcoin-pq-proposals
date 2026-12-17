@@ -38,7 +38,8 @@ window.PQ_I18N['es'] = {
       dec9: { title: 'LNP/BP "Simply Modernized".', text: 'Maxim Orlovsky propone un diseño mínimo con Decaf448 y sin Tripwire.', more: 'Una sola leaf version, un opcode SHRINCS, opcodes Schnorr sobre Decaf448 y todas las reglas actuales de secp256k1.' },
       dec10: { title: 'BIP de SHRINCS, Hashcover, plan en dos fases.', text: 'Tres publicaciones en un día.', more: 'El BIP de la firma SHRINCS se abrió como PR #2407 de bitcoin/bips. Hashcover propone solo P2MR más un opcode SHRINCS. Un usuario de Delving (pyth) propone asegurar ahora y activar las nuevas firmas solo si hace falta.' },
       dec11: { title: 'Borrador de BIP P2ST y una ruta en tres niveles.', text: 'LNP/BP propone una alternativa más ligera al output P2MR del BIP-360; Brandon Black traza una ruta más allá de Hashcover.', more: 'Pay-to-Script-Tree elimina restos de Taproot (annex, byte de leaf version, control block) y amplía los límites de tamaño lo suficiente para SHRINCS. El mismo día, Brandon Black (reardencode) propuso tres soft forks independientes: primero Hashcover, luego curvas de Koblitz más grandes y por último opcodes tripwire opcionales.' },
-      dec12: { title: 'Seguimientos para Lightning y wallets.', text: 'Canales Lightning híbridos poscuánticos y claves SHRINCS desde una semilla.', more: 'roasbeef esbozó canales que combinan firmas MuSig2 con SHRINCS stateful en cada ruta de gasto. 21Fruits preguntó cómo derivar claves SHRINCS de una semilla BIP39, ya que una clave restaurada no puede restaurar su contador.' }
+      dec12: { title: 'Seguimientos para Lightning y wallets.', text: 'Canales Lightning híbridos poscuánticos y claves SHRINCS desde una semilla.', more: 'roasbeef esbozó canales que combinan firmas MuSig2 con SHRINCS stateful en cada ruta de gasto. 21Fruits preguntó cómo derivar claves SHRINCS de una semilla BIP39, ya que una clave restaurada no puede restaurar su contador.' },
+      dec15: { title: 'SHRINCS recibe un número de BIP.', text: 'El borrador de SHRINCS pasa a ser BIP-363.', more: 'El borrador del PR #2407 de bitcoin/bips lleva ahora el número de BIP 363 (estado Draft, asignado el 15 dic 2026). El PR sigue abierto y no se ha fusionado. La misma revisión limita el índice stateful a 32 bits para ajustarlo a la prueba de seguridad y exige que quien firma guarde el contador actualizado antes de firmar.' }
     }
   },
 
@@ -102,12 +103,12 @@ window.PQ_I18N['es'] = {
   },
 
   shrincs: {
-    eyebrow: 'bitcoin/bips PR #2407', title: 'SHRINCS: firmas basadas en hash para Bitcoin',
-    lead: '"Shrunken SPHINCS". Abierta el <b>10 dic 2026</b> por conduition para un grupo de trabajo: Mike Casey, Ethan Heilman, Mikhail Kudinov, Oleksandr Kurbatov, Boris Nagaev, Jonas Nick y remix7531. Estado: abierta, aún sin revisión formal.',
+    eyebrow: 'BIP-363 · bitcoin/bips PR #2407', title: 'SHRINCS: firmas basadas en hash para Bitcoin',
+    lead: '"Shrunken SPHINCS". Abierta el <b>10 dic 2026</b> por conduition para un grupo de trabajo: Mike Casey, Ethan Heilman, Mikhail Kudinov, Oleksandr Kurbatov, Boris Nagaev, Jonas Nick y remix7531. Numerada <b>BIP-363</b> (Draft) el <b>15 dic 2026</b>; el PR sigue abierto y sin fusionar.',
     keyTitle: 'Una clave pública de 48 bytes', keySub: 'construida solo con SHA-256',
     stateful: { t: 'Modo stateful', size: 'desde 548 B', p: 'Firmas pequeñas, pero el monedero debe recordar un contador de cuántas veces ha firmado. Reutilizar un valor es inseguro.' },
     stateless: { t: 'Modo stateless', size: 'hasta 5.777 B', p: 'Sin contador. Seguro tras restaurar una semilla o en varios dispositivos. Unas diez veces más grande, así que más comisión.' },
-    modesCap: 'Ambos modos firman para la misma clave. El texto más reciente del BIP ya no llama "principal" al stateful ni "respaldo" al stateless (<a href="https://github.com/bitcoin/bips/pull/2407" rel="noopener noreferrer" target="_blank">PR #2407</a>).',
+    modesCap: 'Ambos modos firman para la misma clave. El texto más reciente del BIP ya no llama "principal" al stateful ni "respaldo" al stateless (<a href="https://github.com/bitcoin/bips/pull/2407" rel="noopener noreferrer" target="_blank">PR #2407</a>). La revisión del 15 dic limita el índice stateful a 32 bits para ajustarlo a la prueba de seguridad (firma stateful más grande ahora 4.615 B) y exige guardar el contador actualizado antes de firmar.',
     sizesTitle: '¿Cuánto ocupa una firma y cuánto cuesta?',
     scale: 'Escala del gráfico', linear: 'Escala lineal', log: 'Escala logarítmica',
     bars: { secp: 'Schnorr secp256k1 (hoy)', p521: 'Firma P-521', sf: 'SHRINCS stateful (mín.)', sl: 'SHRINCS stateless (máx.)', slh: 'NIST SLH-DSA-128s' },
@@ -320,7 +321,7 @@ window.PQ_I18N['es'] = {
       trip: { delving: '<b>Sí</b>: Tripwire NUMS de P-521 obligatorio; las hojas ECC podrían desactivarse más adelante', hashcover: '<b>No</b>', lnpbp: '<b>No</b>', twophase: '<b>No</b>', bips: '<b>Sí</b>: gastos legacy bloqueados en la fase B' },
       existing: { delving: '<b>No</b>, output opcional', hashcover: '<b>No</b>', lnpbp: '<b>No</b>', twophase: '<b>No</b>', bips: '<b>Sí</b>, monedas no migradas congeladas' },
       philosophy: { delving: 'Migración planificada para dejar las curvas elípticas', hashcover: 'El cambio aditivo más pequeño', lnpbp: 'Modular; eligen los monederos', twophase: 'Prepararse ya, imponer solo si hace falta', bips: 'Empujar a migrar con un plazo' },
-      status: { delving: 'Diseño de alto nivel; BIP previstos para finales de ene 2027. BIP de SHRINCS abierto (#2407)', hashcover: 'Sitio web; formato del opcode por definir', lnpbp: 'Publicación en el foro + borrador de BIP P2ST', twophase: 'Publicación en el foro', bips: 'Borradores en el repositorio de BIP' }
+      status: { delving: 'Diseño de alto nivel; BIP previstos para finales de ene 2027. borrador de SHRINCS numerado BIP-363 (PR #2407 abierto)', hashcover: 'Sitio web; formato del opcode por definir', lnpbp: 'Publicación en el foro + borrador de BIP P2ST', twophase: 'Publicación en el foro', bips: 'Borradores en el repositorio de BIP' }
     },
     cap: 'Verde = mantiene el comportamiento actual o no obliga a nada; rojo = elimina, restringe u obliga; ámbar = nuevo o parcial. Oculta columnas con los interruptores. Resumen simplificado: los detalles están en las secciones anteriores.'
   },
@@ -335,7 +336,7 @@ window.PQ_I18N['es'] = {
     cap: 'Consejos habituales, no asesoramiento financiero. Solo el BIP-361 (un borrador aparte y polémico) impondría una fecha límite.',
     watchTitle: 'Qué seguir de cerca',
     watch: [
-      { t: 'Ahora', p: 'Revisión del BIP de SHRINCS (#2407) y debate en Delving.' },
+      { t: 'Ahora', p: 'Revisión del BIP-363 de SHRINCS (#2407) y debate en Delving.' },
       { t: 'Finales de ene 2027', p: 'Borradores de BIP de consenso con código de los diez autores.' },
       { t: 'Después', p: 'Revisión, redes de prueba, trabajo en monederos y hardware.' },
       { t: 'Fecha desconocida', p: 'Activación, solo si la comunidad está de acuerdo.' }
@@ -372,7 +373,7 @@ window.PQ_I18N['es'] = {
     sourcesTitle: 'Fuentes',
     sources: {
       delving: 'Delving Bitcoin: Design for a Bitcoin cryptography upgrade',
-      shrincs: 'bitcoin/bips PR #2407: SHRINCS',
+      shrincs: 'bitcoin/bips PR #2407: SHRINCS (BIP-363)',
       hashcover: 'hashcover.org',
       lnpbpX: 'LNP/BP en X',
       simply: 'Delving Bitcoin: Simply Modernized Bitcoin Cryptography',
@@ -398,7 +399,8 @@ window.PQ_I18N['es'] = {
       { date: '2026-12-14', text: 'Ruta en tres niveles de Hashcover (Delving t/3567); canales Lightning híbridos poscuánticos (t/3575); derivación de claves SHRINCS desde semilla (t/3583); nuevos comentarios en Delving del 11 al 13 dic. Estado del diseño y de los BIP sin cambios.' },
       { date: '2026-12-14', text: 'Se añadió la propuesta de Ethan Heilman para comprimir transacciones con pruebas STARK.' },
       { date: '2026-12-15', text: 'Nueva sección sobre los compromisos de las “curvas gordas”: la tabla de Giacomo Zucco y el artículo de Peter Zafonte.' },
-      { date: '2026-12-15', text: 'Cada cita directa enlaza ahora a su fuente. La cita de Giacomo Zucco pasó a Opiniones de la comunidad; la cita de Ava Chow se corrigió con sus palabras exactas; el hallazgo de la semilla de P-521 se atribuye al Frontier Red Team de Anthropic.' }
+      { date: '2026-12-15', text: 'Cada cita directa enlaza ahora a su fuente. La cita de Giacomo Zucco pasó a Opiniones de la comunidad; la cita de Ava Chow se corrigió con sus palabras exactas; el hallazgo de la semilla de P-521 se atribuye al Frontier Red Team de Anthropic.' },
+      { date: '2026-12-17', text: 'El borrador de SHRINCS se numeró BIP-363 (15 dic), con un límite de 32 bits para el índice stateful y la regla de guardar el contador antes de firmar. El PR #2407 sigue abierto.' }
     ]
   }
 };
