@@ -39,6 +39,7 @@ window.PQ_I18N['it'] = {
       dec10: { title: 'BIP SHRINCS, Hashcover, piano in due fasi.', text: 'Tre pubblicazioni in un giorno.', more: 'Il BIP della firma SHRINCS è stato aperto come PR #2407 di bitcoin/bips. Hashcover propone solo P2MR più un opcode SHRINCS. Un utente di Delving (pyth) propone di mettere al sicuro ora e attivare le nuove firme solo se serve.' },
       dec11: { title: 'Bozza BIP P2ST e percorso in tre livelli.', text: 'LNP/BP propone un\'alternativa più snella all\'output P2MR del BIP-360; Brandon Black traccia un percorso oltre Hashcover.', more: 'Pay-to-Script-Tree elimina i residui di Taproot (annex, byte di leaf version, control block) e alza i limiti di dimensione quanto basta per SHRINCS. Lo stesso giorno Brandon Black (reardencode) ha proposto tre soft fork indipendenti: prima Hashcover, poi curve di Koblitz più grandi, infine opcode tripwire facoltativi.' },
       dec12: { title: 'Seguiti per Lightning e wallet.', text: 'Canali Lightning ibridi post-quantistici e chiavi SHRINCS da un seed.', more: 'roasbeef ha abbozzato canali che affiancano firme MuSig2 a SHRINCS stateful in ogni percorso di spesa. 21Fruits ha chiesto come derivare chiavi SHRINCS da un seed BIP39, dato che una chiave ripristinata non può ripristinare il proprio contatore.' },
+      dec14: { title: 'Tre nuove idee su Delving.', text: 'Un output con chiave protetta, una delega post-quantistica nascosta e i sottoaccount SHRINCS.', more: 'Connoravila1 ha proposto P2QOP, un output che affianca una chiave Schnorr protetta da un segreto a una chiave monouso basata su hash, senza Tripwire. moonsettler ha suggerito di vincolare una chiave post-quantistica dentro la chiave privata EC. Sjors Provoost ha scritto una bozza di BIP per i sottoaccount SHRINCS, così un wallet ripristinato può continuare a firmare in modo stateful.' },
       dec15: { title: 'SHRINCS riceve un numero BIP.', text: 'La bozza SHRINCS diventa BIP-363.', more: 'La bozza nella PR #2407 di bitcoin/bips ora porta il numero BIP 363 (stato Draft, assegnato il 15 dic 2026). La PR è ancora aperta e non è stata unita. La stessa revisione limita l\'indice stateful a 32 bit per allinearlo alla prova di sicurezza e richiede che chi firma salvi il contatore aggiornato prima di firmare.' }
     }
   },
@@ -202,6 +203,8 @@ window.PQ_I18N['it'] = {
       zipkin: 'Un inizio ancora più piccolo: un output solo P-521, senza Tripwire né SHRINCS, rinviando il post-quantistico a un fork successivo.',
       gould_shared: 'Una foglia SHRINCS condivisa tra più output potrebbe collegare le spese e danneggiare la privacy.',
       poinsot_cache: 'Ha ipotizzato una cache delle firme per limitare il tempo di validazione delle grandi firme SHRINCS.',
+      sipa_scope: 'Coautore. Sostiene che oggi un passaggio completo alle firme post-quantistiche non sia praticabile: “Really this proposal should be seen as a “migration to secp521r1, with SHRINCS backups”.” (In realtà questa proposta andrebbe vista come una “migrazione a secp521r1, con backup SHRINCS”.)',
+      towns_scram: 'Dice che il Tripwire serve più a chi proporrà futuri soft fork che agli utenti, e che disattivare un percorso di spesa sarebbe quasi certamente una confisca. Propone invece un interruttore di emergenza opzionale chiamato "SCRAM".',
       zucco_urgency: '“I consider the sense of urgency entirely misguided, if not manufactured.” (Considero il senso di urgenza del tutto fuori luogo, se non costruito ad arte.) Spiega perché la sua classifica delle curve grasse differisce dall’articolo di Peter Zafonte, pesando molto i punti deboli di P-521.'
     }
   },
@@ -255,7 +258,10 @@ window.PQ_I18N['it'] = {
         { t: 'Codifica nel prefisso della chiave', p: 'Salvatore Ingala: indicare lo schema usato da una chiave, e se vale un Tripwire, con un byte di prefisso sulla chiave stessa.' },
         { t: 'CHECKSIGMUX', p: 'Bozza separata dal lavoro su SHRINCS: un solo checksig il cui byte di prefisso sceglie lo schema di firma o l\'ibrido.' },
         { t: 'Canali Lightning ibridi', p: 'roasbeef, 12 dic: ogni output di canale ha una foglia ECC (MuSig2 con P-521 o secp256k1) e una foglia ibrida che aggiunge SHRINCS stateful. Un protocollo di commitment a turni evita di riutilizzare lo stato SHRINCS. Domanda aperta: serve una foglia solo SHRINCS?' },
-        { t: 'Chiavi SHRINCS da un seed', p: '21Fruits, 12 dic: non esiste ancora uno standard per derivare chiavi SHRINCS da un seed BIP39. Una chiave ripristinata non ripristina il suo contatore, quindi le firme ripiegano sulla grande forma stateless.' }
+        { t: 'Chiavi SHRINCS da un seed', p: '21Fruits, 12 dic: non esiste ancora uno standard per derivare chiavi SHRINCS da un seed BIP39. Una chiave ripristinata non ripristina il suo contatore, quindi le firme ripiegano sulla grande forma stateless.' },
+        { t: 'P2QOP', p: 'Connoravila1, 14 dic (<a href="https://delvingbitcoin.org/t/3650" rel="noopener noreferrer" target="_blank">t/3650</a>): un nuovo output in cui la chiave Schnorr secp256k1 richiede anche un segreto di 16 byte, più una chiave monouso basata su hash tenuta nascosta. Nessun Tripwire. Il post dice che esistono tre bozze di BIP e del codice.' },
+        { t: 'Chiave post-quantistica nascosta nella chiave EC', p: 'moonsettler, 14 dic (<a href="https://delvingbitcoin.org/t/3665" rel="noopener noreferrer" target="_blank">t/3665</a>): vincolare una chiave pubblica post-quantistica quando si crea la chiave privata EC. Un Tripwire potrebbe allora richiedere di aprire quel vincolo invece di disattivare le firme EC. È un\'idea, non una bozza.' },
+        { t: 'Sottoaccount SHRINCS', p: 'Sjors Provoost, 14 dic (<a href="https://delvingbitcoin.org/t/3666" rel="noopener noreferrer" target="_blank">t/3666</a>): una bozza di BIP in cui un dispositivo ripristinato sceglie un sottoaccount casuale, così può continuare a usare piccole firme stateful per le proprie monete.' }
       ]
     },
     bips: {
@@ -391,6 +397,9 @@ window.PQ_I18N['it'] = {
       shrincsSeed: 'Delving Bitcoin: Deriving SHRINCS keys from a BIP39 seed phrase',
       zafonte: 'Peter Zafonte · The fire alarm is ringing: what should Bitcoin do?',
       zucco: 'Giacomo Zucco su X · tabella dei compromessi delle curve grasse',
+      p2qop: 'Delving Bitcoin: P2QOP, a gated Schnorr leaf and a hash-based one-time key',
+      pqcDelegation: 'Delving Bitcoin: Hiding PQC delegation in EC private keys',
+      shrincsSub: 'Delving Bitcoin: SHRINCS subaccounts after a seed restore',
       anthropicSeeds: 'Anthropic Frontier Red Team · Origine dei seed delle curve ellittiche NIST'
     },
     logTitle: 'Registro degli aggiornamenti',
@@ -400,7 +409,7 @@ window.PQ_I18N['it'] = {
       { date: '2026-12-14', text: 'Aggiunta la proposta di Ethan Heilman sulla compressione delle transazioni con prove STARK.' },
       { date: '2026-12-15', text: 'Nuova sezione sui compromessi delle “curve grasse”: la tabella di Giacomo Zucco e l’articolo di Peter Zafonte.' },
       { date: '2026-12-15', text: 'Ogni citazione diretta ora rimanda alla sua fonte. La citazione di Giacomo Zucco è passata a Reazioni della comunità; la citazione di Ava Chow è stata corretta con le sue parole esatte; la scoperta del seed di P-521 è attribuita al Frontier Red Team di Anthropic.' },
-      { date: '2026-12-17', text: 'La bozza SHRINCS è stata numerata BIP-363 (15 dic), con un limite di 32 bit all\'indice stateful e la regola di salvare il contatore prima di firmare. La PR #2407 è ancora aperta.' }
+      { date: '2026-12-17', text: 'La bozza SHRINCS è stata numerata BIP-363 (15 dic), con un limite di 32 bit all\'indice stateful e la regola di salvare il contatore prima di firmare. La PR #2407 è ancora aperta. Nuove idee su Delving (P2QOP, chiave post-quantistica nascosta nella chiave EC, sottoaccount SHRINCS); reazioni di Pieter Wuille e Anthony Towns.' }
     ]
   }
 };

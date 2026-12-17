@@ -39,6 +39,7 @@ window.PQ_I18N['en-US'] = {
       dec10: { title: 'SHRINCS BIP, Hashcover, two-phase plan.', text: 'Three publications in one day.', more: 'The SHRINCS signature BIP opened as bitcoin/bips PR #2407. Hashcover proposed only P2MR plus a SHRINCS opcode. A Delving user (pyth) proposed securing now and enforcing new signatures only if needed.' },
       dec11: { title: 'P2ST BIP draft and a three-tier path.', text: 'LNP/BP posts a leaner alternative to BIP-360\'s P2MR output; Brandon Black maps a path beyond Hashcover.', more: 'Pay-to-Script-Tree drops Taproot leftovers (annex, leaf version byte, control block) and raises size limits enough for SHRINCS. The same day, Brandon Black (reardencode) proposed three independent soft forks: Hashcover first, then larger Koblitz curves, then opt-in tripwire opcodes.' },
       dec12: { title: 'Lightning and wallet follow-ups.', text: 'Hybrid post-quantum Lightning channels, and SHRINCS keys from a seed.', more: 'roasbeef sketched channels that pair MuSig2 signatures with stateful SHRINCS in every spending path. 21Fruits asked how to derive SHRINCS keys from a BIP39 seed, since a restored key cannot restore its counter.' },
+      dec14: { title: 'Three new ideas on Delving.', text: 'A gated output, hidden post-quantum delegation, and SHRINCS subaccounts.', more: 'Connoravila1 proposed P2QOP, an output pairing a gated Schnorr key with a hash-based one-time key and no Tripwire. moonsettler suggested committing to a post-quantum key inside the EC private key. Sjors Provoost drafted a BIP for SHRINCS subaccounts so a restored wallet can keep signing statefully.' },
       dec15: { title: 'SHRINCS gets a BIP number.', text: 'The SHRINCS draft is numbered BIP-363.', more: 'The draft in bitcoin/bips PR #2407 now carries BIP number 363 (status Draft, assigned 15 Dec 2026). The PR is still open and not merged. The same revision caps the stateful index at 32 bits to match the security proof and requires signers to save the updated counter before signing.' }
     }
   },
@@ -202,6 +203,8 @@ window.PQ_I18N['en-US'] = {
       zipkin: 'An even smaller start: a P-521-only output with no Tripwire and no SHRINCS, leaving post-quantum to a later fork.',
       gould_shared: 'A SHRINCS leaf shared across outputs could link spends and hurt privacy.',
       poinsot_cache: 'Floated a signature cache to cap the validation time of large SHRINCS signatures.',
+      sipa_scope: 'Co-author. Argues a full move to post-quantum signatures is not practical today: “Really this proposal should be seen as a “migration to secp521r1, with SHRINCS backups”.”',
+      towns_scram: 'Says the Tripwire mostly serves future soft-fork proposers rather than users, and that disabling a spending path would almost certainly be confiscatory. Sketches an opt-in "SCRAM" circuit breaker instead.',
       zucco_urgency: '“I consider the sense of urgency entirely misguided, if not manufactured.” Explains why his ranking of the fat curves differs from Peter Zafonte’s article, weighing P-521’s weaknesses heavily.'
     }
   },
@@ -255,7 +258,10 @@ window.PQ_I18N['en-US'] = {
         { t: 'Key-prefix encoding', p: 'Salvatore Ingala: say which scheme a key uses, and whether a Tripwire applies, with a prefix byte on the key itself.' },
         { t: 'CHECKSIGMUX', p: 'Draft split out of the SHRINCS work: one checksig whose prefix byte picks the signature scheme or hybrid.' },
         { t: 'Hybrid Lightning channels', p: 'roasbeef, 12 Dec: each channel output gets an ECC leaf (MuSig2 with P-521 or secp256k1) and a hybrid leaf that adds stateful SHRINCS. A turn-based commitment protocol avoids reusing SHRINCS state. Open question: is a pure SHRINCS leaf needed?' },
-        { t: 'SHRINCS keys from a seed', p: '21Fruits, 12 Dec: there is no standard yet for deriving SHRINCS keys from a BIP39 seed. A restored key does not restore its counter, so signatures fall back to the large stateless form.' }
+        { t: 'SHRINCS keys from a seed', p: '21Fruits, 12 Dec: there is no standard yet for deriving SHRINCS keys from a BIP39 seed. A restored key does not restore its counter, so signatures fall back to the large stateless form.' },
+        { t: 'P2QOP', p: 'Connoravila1, 14 Dec (<a href="https://delvingbitcoin.org/t/3650" rel="noopener noreferrer" target="_blank">t/3650</a>): a new output whose secp256k1 Schnorr key also needs a 16-byte secret, plus a hidden hash-based one-time key. No Tripwire. The post says three draft BIPs and code exist.' },
+        { t: 'Post-quantum key hidden in the EC key', p: 'moonsettler, 14 Dec (<a href="https://delvingbitcoin.org/t/3665" rel="noopener noreferrer" target="_blank">t/3665</a>): commit to a post-quantum public key when creating the EC private key. A Tripwire could then require opening that commitment instead of switching EC signatures off. An idea, not a draft.' },
+        { t: 'SHRINCS subaccounts', p: 'Sjors Provoost, 14 Dec (<a href="https://delvingbitcoin.org/t/3666" rel="noopener noreferrer" target="_blank">t/3666</a>): a draft BIP in which a restored device picks a random subaccount, so it can keep using small stateful signatures for its own coins.' }
       ]
     },
     bips: {
@@ -391,6 +397,9 @@ window.PQ_I18N['en-US'] = {
       shrincsSeed: 'Delving Bitcoin: Deriving SHRINCS keys from a BIP39 seed phrase',
       zafonte: 'Peter Zafonte · The fire alarm is ringing: what should Bitcoin do?',
       zucco: 'Giacomo Zucco on X · fat-curve trade-offs table',
+      p2qop: 'Delving Bitcoin: P2QOP, a gated Schnorr leaf and a hash-based one-time key',
+      pqcDelegation: 'Delving Bitcoin: Hiding PQC delegation in EC private keys',
+      shrincsSub: 'Delving Bitcoin: SHRINCS subaccounts after a seed restore',
       anthropicSeeds: 'Anthropic Frontier Red Team · Origins of the NIST elliptic curve seeds'
     },
     logTitle: 'Update log',
@@ -400,7 +409,7 @@ window.PQ_I18N['en-US'] = {
       { date: '2026-12-14', text: 'Added Ethan Heilman’s proposal for transaction compression with STARKs.' },
       { date: '2026-12-15', text: 'New section on the “fat curve” trade-offs: Giacomo Zucco’s table and Peter Zafonte’s article.' },
       { date: '2026-12-15', text: 'Every direct quote now links to its source. Giacomo Zucco’s quote moved to Community feedback; Ava Chow’s quote corrected to her exact words; P-521 seed discovery credited to Anthropic’s Frontier Red Team.' },
-      { date: '2026-12-17', text: 'SHRINCS draft numbered BIP-363 (15 Dec), with a 32-bit cap on the stateful index and a rule to save the counter before signing. PR #2407 is still open.' }
+      { date: '2026-12-17', text: 'SHRINCS draft numbered BIP-363 (15 Dec), with a 32-bit cap on the stateful index and a rule to save the counter before signing. PR #2407 is still open. New ideas on Delving (P2QOP, post-quantum key hidden in the EC key, SHRINCS subaccounts); feedback from Pieter Wuille and Anthony Towns.' }
     ]
   }
 };

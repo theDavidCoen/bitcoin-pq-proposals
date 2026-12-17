@@ -21,6 +21,7 @@
       { id: 'dec10', date: '2026-12-10' },
       { id: 'dec11', date: '2026-12-11' },
       { id: 'dec12', date: '2026-12-12' },
+      { id: 'dec14', date: '2026-12-14' },
       { id: 'dec15', date: '2026-12-15' }
     ],
     exposure: [
@@ -78,6 +79,8 @@
       { id: 'zipkin', topic: 'process', stance: 'alternative', who: 'Matthew Zipkin', src: 'https://delvingbitcoin.org/t/3338/208' },
       { id: 'gould_shared', topic: 'process', stance: 'opposes', who: 'Dan Gould', src: 'https://delvingbitcoin.org/t/3338/203' },
       { id: 'poinsot_cache', topic: 'process', stance: 'alternative', who: 'Antoine Poinsot', src: 'https://delvingbitcoin.org/t/3338/200' },
+      { id: 'sipa_scope', topic: 'curve', stance: 'supports', who: 'Pieter Wuille', src: 'https://delvingbitcoin.org/t/3338/225' },
+      { id: 'towns_scram', topic: 'trip', stance: 'alternative', who: 'Anthony Towns', src: 'https://delvingbitcoin.org/t/3485/100' },
       { id: 'zucco_urgency', topic: 'curve', stance: 'opposes', who: 'Giacomo Zucco (X)', src: 'https://x.com/giacomozucco/status/2132799120066666537' }
     ],
     curves: {
@@ -132,6 +135,9 @@
       ['shrincsSeed', 'https://delvingbitcoin.org/t/3583'],
       ['zafonte', 'https://pzafonte.dev/blog/the-fire-alarm-is-ringing/'],
       ['zucco', 'https://x.com/giacomozucco/status/2132799120066666537'],
+      ['p2qop', 'https://delvingbitcoin.org/t/3650'],
+      ['pqcDelegation', 'https://delvingbitcoin.org/t/3665'],
+      ['shrincsSub', 'https://delvingbitcoin.org/t/3666'],
       ['anthropicSeeds', 'https://www.anthropic.com/research/ecdsa-curve-origins']
     ],
     updated: '2026-12-17'
