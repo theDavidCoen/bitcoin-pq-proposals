@@ -28,7 +28,7 @@ window.PQ_I18N['en-US'] = {
     pill: 'Living guide · updated {date}',
     title: 'Bitcoin\'s post-quantum upgrade: <em>the proposals on the table</em>',
     lead: 'A neutral, interactive guide for technically curious Bitcoin users. What is being proposed, where the designs agree, where they differ, and what is still being argued.',
-    status: '<b>Status in one line:</b> everything here is a <b>proposal or draft</b>. Nothing is activated, nothing is merged into Bitcoin Core, and no December proposal freezes existing coins. Draft consensus BIPs from the main group are targeted for <b>end of January 2027</b>.',
+    status: '<b>Status in one line:</b> everything here is a <b>proposal or draft</b>. Nothing is activated, nothing is merged into Bitcoin Core, and no December proposal freezes existing coins. Draft consensus BIPs from the main group are targeted for <b>end of January 2027</b>. On 17 Dec the main group revised its design as <b>Waystone</b>, dropping the Tripwire.',
     timelineTitle: 'How December 2026 unfolded',
     timelineCap: 'Click an event for more detail. Dates are publication dates on Delving Bitcoin, GitHub and hashcover.org.',
     timeline: {
@@ -40,7 +40,8 @@ window.PQ_I18N['en-US'] = {
       dec11: { title: 'P2ST BIP draft and a three-tier path.', text: 'LNP/BP posts a leaner alternative to BIP-360\'s P2MR output; Brandon Black maps a path beyond Hashcover.', more: 'Pay-to-Script-Tree drops Taproot leftovers (annex, leaf version byte, control block) and raises size limits enough for SHRINCS. The same day, Brandon Black (reardencode) proposed three independent soft forks: Hashcover first, then larger Koblitz curves, then opt-in tripwire opcodes.' },
       dec12: { title: 'Lightning and wallet follow-ups.', text: 'Hybrid post-quantum Lightning channels, and SHRINCS keys from a seed.', more: 'roasbeef sketched channels that pair MuSig2 signatures with stateful SHRINCS in every spending path. 21Fruits asked how to derive SHRINCS keys from a BIP39 seed, since a restored key cannot restore its counter.' },
       dec14: { title: 'Three new ideas on Delving.', text: 'A gated output, hidden post-quantum delegation, and SHRINCS subaccounts.', more: 'Connoravila1 proposed P2QOP, an output pairing a gated Schnorr key with a hash-based one-time key and no Tripwire. moonsettler suggested committing to a post-quantum key inside the EC private key. Sjors Provoost drafted a BIP for SHRINCS subaccounts so a restored wallet can keep signing statefully.' },
-      dec15: { title: 'SHRINCS gets a BIP number.', text: 'The SHRINCS draft is numbered BIP-363.', more: 'The draft in bitcoin/bips PR #2407 now carries BIP number 363 (status Draft, assigned 15 Dec 2026). The PR is still open and not merged. The same revision caps the stateful index at 32 bits to match the security proof and requires signers to save the updated counter before signing.' }
+      dec15: { title: 'SHRINCS gets a BIP number.', text: 'The SHRINCS draft is numbered BIP-363.', more: 'The draft in bitcoin/bips PR #2407 now carries BIP number 363 (status Draft, assigned 15 Dec 2026). The PR is still open and not merged. The same revision caps the stateful index at 32 bits to match the security proof and requires signers to save the updated counter before signing.' },
+      dec17: { title: 'Waystone.', text: 'The main design is revised: one leaf type and no Tripwire.', more: 'Pieter Wuille moved the discussion to a new Delving topic. The new output is P2MR with a single leaf type; a prefix byte on each public key selects P-521, SHRINCS, a hybrid of the two, or any of these plus secp256k1. secp256k1 alone is still excluded, and a SHRINCS backup path is no longer required. Early replies welcome dropping the Tripwire; some still ask for a standalone secp256k1 option, and a few regret losing the Tripwire.' }
     }
   },
 
@@ -74,9 +75,9 @@ window.PQ_I18N['en-US'] = {
   },
 
   delving: {
-    eyebrow: 'Main proposal', title: '"Design for a Bitcoin cryptography upgrade"',
+    eyebrow: 'Main proposal', title: '"Design for a Bitcoin cryptography upgrade", now Waystone',
     lead: 'Posted on Delving Bitcoin on <b>7 Dec 2026</b>. Ten authors: Antoine Poinsot, Pieter Wuille, Matt Corallo, Jonas Nick, Tim Ruffing, Greg Sanders, Cory Fields, Michael Ford, Murch and "Andrew". Target: draft BIPs with code by end of January 2027.',
-    explorerTitle: 'Try it: spend from a P2MR output',
+    explorerTitle: 'Try it: spend from a P2MR output (7 Dec design)',
     explorerHint: 'Click a leaf to spend through it. Only that leaf is revealed; the others stay hidden behind hashes. Switch modes and fee rate to see the cost.',
     statefulToggle: 'SHRINCS stateful mode',
     tripToggle: 'Tripwire triggered',
@@ -93,14 +94,15 @@ window.PQ_I18N['en-US'] = {
     statRevealed: 'Leaf revealed', statHidden: 'Leaves kept private', statHiddenSub: '{n} sibling hashes of 32 B',
     statWitness: 'Witness size', statFee: 'Rough fee for this input', statFeeSub: 'signatures, keys and proof only',
     treeCap: 'One output can hold leaves of both versions. S = SHRINCS, P = P-521, k = secp256k1; hybrids need every listed signature. Sizes are estimates for a five-leaf tree and exclude the rest of the transaction.',
-    rulesTitle: 'Three rules that define the design',
+    rulesTitle: 'Three rules of the 7 Dec design',
     rules: [
-      { t: 'Always a SHRINCS path', p: 'Wallets must give every output a SHRINCS spending path, so coins stay spendable if ECC leaves are switched off.' },
+      { t: 'Always a SHRINCS path (dropped 17 Dec)', p: 'Wallets must give every output a SHRINCS spending path, so coins stay spendable if ECC leaves are switched off.' },
       { t: 'Reveal only what you use', p: 'Spending shows one leaf plus short hashes. Unused leaves stay private and cost nothing on-chain.' },
-      { t: 'Tripwire built in', p: 'A consensus rule switches ECC leaves off if a P-521 test point is ever cracked. See section 05.' }
+      { t: 'Tripwire built in (dropped 17 Dec)', p: 'A consensus rule switches ECC leaves off if a P-521 test point is ever cracked. See section 05.' }
     ],
     whyTaproot: { t: 'Why not just extend Taproot?', p: 'SegWit caps witness programs at 40 bytes, and a Taproot-style key without secp256k1 would not fit. Separate leaf versions also make "switch off ECC" easy to define per leaf rather than per opcode.' },
-    changed: { t: 'What changed after feedback', p: 'The first version had no secp256k1 at all. After pushback, secp256k1 was added as an <b>extra</b> signature in hybrids. A secp256k1-only path is still excluded, because the goal is to migrate away from it.' }
+    changed: { t: 'What changed after feedback', p: 'The first version had no secp256k1 at all. After pushback, secp256k1 was added as an <b>extra</b> signature in hybrids. A secp256k1-only path is still excluded, because the goal is to migrate away from it. On 17 Dec, Waystone dropped the Tripwire and the required SHRINCS path, and replaced the two leaf versions with one leaf type.' },
+    waystone: { t: 'Update, 17 Dec 2026: the design becomes Waystone', p: 'Pieter Wuille posted the authors’ revised design as a new Delving topic, <a href="https://delvingbitcoin.org/t/3789" rel="noopener noreferrer" target="_blank">Waystone</a>: <a href="https://delvingbitcoin.org/t/3789/1" rel="noopener noreferrer" target="_blank">“The most important change is the removal of Tripwire and expected disabling.”</a>', items: ['<b>Output:</b> P2MR (BIP-360) with a single leaf type for scripts, following the BIP-342 (Tapscript) rules and opcodes.', '<b>Key types:</b> a prefix byte on each public key selects P-521 Schnorr (66-byte keys, 131-byte signatures), SHRINCS (BIP-363), a P-521 + SHRINCS hybrid, or any of these with an added secp256k1 signature.', '<b>secp256k1</b> works only inside hybrids, so any bc1z address would be safe against a weakened secp256k1.', '<b>No Tripwire</b> and no required SHRINCS backup path. An opt-in Tripwire could return later as a separate leaf type, or through ideas such as Miner Lockdown or SCRAM.'], cap: 'The explorer and the three rules below show the 7 Dec design, kept for reference. The Waystone post gives no timeline.' }
   },
 
   shrincs: {
@@ -138,7 +140,8 @@ window.PQ_I18N['en-US'] = {
     ],
     curvesCap: 'Bigger curves resist classical attacks longer; none resists a large quantum computer.',
     simTitle: 'Tripwire simulator',
-    simLead: 'Step through what happens if someone ever proves they can break P-521.',
+    simLead: 'Step through how the Tripwire in the 7 Dec design would have worked if someone proved they could break P-521.',
+    dropped: '<b>Dropped from the main design on 17 Dec.</b> Waystone removes the Tripwire and the expectation that ECC leaves will be disabled. The authors say an opt-in Tripwire could come back later as a separate leaf type, or through Miner Lockdown or SCRAM-style ideas. The simulator below shows how the 7 Dec version would have worked.',
     steps: [
       { t: 'Test point fixed', p: 'Consensus names a P-521 "nothing-up-my-sleeve" point. Nobody knows its private key.' },
       { t: 'Someone signs for it', p: 'Only possible if P-521\'s maths is solved, by quantum or classical means.' },
@@ -165,14 +168,14 @@ window.PQ_I18N['en-US'] = {
   },
 
   feedback: {
-    eyebrow: 'Delving and beyond, 7 to 15 Dec', title: 'What the community is saying',
+    eyebrow: 'Delving and beyond, 7 to 18 Dec', title: 'What the community is saying',
     lead: 'Filter by topic and stance. Positions are paraphrased from public posts and may have evolved since. Each card links to the post it summarizes.',
     topicLabel: 'Topic', stanceLabel: 'Stance',
     topics: { all: 'All topics', leaf: 'Leaf versions', curve: 'P-521 vs secp256k1', trip: 'Tripwire', process: 'Process and wallets' },
     stances: { all: 'All stances', supports: 'Supports', opposes: 'Opposes', alternative: 'Alternative' },
     count: 'Showing {n} of {total} positions',
     source: 'Source',
-    cap: '"Supports" and "opposes" refer to that element of the Delving design, not to the whole upgrade. Names are as used on Delving Bitcoin.',
+    cap: '"Supports" and "opposes" refer to that element of the main design (Waystone from 17 Dec; for the Tripwire topic, to having a Tripwire), not to the whole upgrade. Names are as used on Delving Bitcoin.',
     items: {
       wuille_leaf: 'Switching off elliptic curves is much easier to reason about per script leaf than per opcode.',
       ingala_leaf: 'Encode the signature scheme, and whether a Tripwire applies, in a key prefix instead of creating diverging Script versions.',
@@ -205,7 +208,18 @@ window.PQ_I18N['en-US'] = {
       poinsot_cache: 'Floated a signature cache to cap the validation time of large SHRINCS signatures.',
       sipa_scope: 'Co-author. Argues a full move to post-quantum signatures is not practical today: “Really this proposal should be seen as a “migration to secp521r1, with SHRINCS backups”.”',
       towns_scram: 'Says the Tripwire mostly serves future soft-fork proposers rather than users, and that disabling a spending path would almost certainly be confiscatory. Sketches an opt-in "SCRAM" circuit breaker instead.',
-      zucco_urgency: '“I consider the sense of urgency entirely misguided, if not manufactured.” Explains why his ranking of the fat curves differs from Peter Zafonte’s article, weighing P-521’s weaknesses heavily.'
+      zucco_urgency: '“I consider the sense of urgency entirely misguided, if not manufactured.” Explains why his ranking of the fat curves differs from Peter Zafonte’s article, weighing P-521’s weaknesses heavily.',
+      carman_way: 'Fully supports Waystone and welcomes how the feedback was taken up.',
+      specter_trip: 'Still favors a Tripwire, expecting it to push wallets to add a SHRINCS fallback, but accepts Waystone without it.',
+      thestack_trip: 'Doubted that effectively requiring a SHRINCS path would work, since wallets might stay on secp256k1. Fine with dropping the Tripwire or making it opt-in or opt-out, though opt-in could fingerprint wallets.',
+      zkchesterton: 'Main objection to Waystone: no standalone secp256k1 option. Wants secp256k1 for everyday spending, with the other branches as backup.',
+      dario_k1: 'Supports dropping the Tripwire and using P-521 Schnorr, but still disagrees with excluding standalone secp256k1.',
+      black_hybrids: 'Calls Waystone a dramatic improvement, and asks to drop the mandatory key hybrids in favor of three key types.',
+      vukolic: 'Suggests a separate bc1k address type for standalone secp256k1 in P2MR, leaving bc1z for hybrids.',
+      sorpaas: 'Notes that a standalone secp256k1 spend is already possible in Waystone by pairing it with a well-known anyone-can-spend P-521 key; ACKs the proposal.',
+      panicfarm: 'Calls dropping the Tripwire and doubling down on elliptic curves reckless, given sub-exponential progress against ECC.',
+      moonsettler_way: 'Says Waystone meets the minimal requirements, but still questions the 5,777-byte stateless signatures.',
+      edil: 'Finds dropping the Tripwire reasonable, but sees the lack of any cryptographic deprecation mechanism as a long-term mistake.'
     }
   },
 
@@ -316,18 +330,18 @@ window.PQ_I18N['en-US'] = {
     priorities: { keepSecp: 'keep secp256k1 as is', noTrip: 'have no Tripwire', noImpact: 'never touch existing coins', newCurve: 'add a larger curve', pqNow: 'enable SHRINCS spending at once', planned: 'plan a move away from ECC' },
     matchOut: 'Matches: {list}.', noMatch: 'No design matches all the selected properties.',
     question: 'Question',
-    cols: { delving: 'Delving design (10 devs)', hashcover: 'Hashcover', lnpbp: 'LNP/BP (Orlovsky)', twophase: 'Two-phase (pyth)', bips: 'BIP-360 + BIP-361' },
-    colsShort: { delving: 'Delving', hashcover: 'Hashcover', lnpbp: 'LNP/BP', twophase: 'Two-phase', bips: 'BIP-360/361' },
-    rows: { output: 'New output', pqsig: 'Post-quantum signature', curve: 'Larger elliptic curve', secp: 'secp256k1', trip: 'Tripwire or forced switch-off', existing: 'Existing coins affected?', philosophy: 'Philosophy', status: 'Status (14 Dec 2026)' },
+    cols: { delving: 'Waystone (main design)', hashcover: 'Hashcover', lnpbp: 'LNP/BP (Orlovsky)', twophase: 'Two-phase (pyth)', bips: 'BIP-360 + BIP-361' },
+    colsShort: { delving: 'Waystone', hashcover: 'Hashcover', lnpbp: 'LNP/BP', twophase: 'Two-phase', bips: 'BIP-360/361' },
+    rows: { output: 'New output', pqsig: 'Post-quantum signature', curve: 'Larger elliptic curve', secp: 'secp256k1', trip: 'Tripwire or forced switch-off', existing: 'Existing coins affected?', philosophy: 'Philosophy', status: 'Status (18 Dec 2026)' },
     cells: {
-      output: { delving: 'P2MR-style, two leaf versions (PQC, ECC)', hashcover: 'P2MR', lnpbp: 'P2MR with one leaf version, or the leaner P2ST draft', twophase: 'P2MR, one leaf version', bips: 'P2MR (BIP-360)' },
-      pqsig: { delving: '<b>SHRINCS</b>, required in every output', hashcover: '<b>SHRINCS</b> opcode, optional', lnpbp: '<b>SHRINCS</b> opcode, optional', twophase: '<b>Hash-based key</b> committed now, checked only in phase 2', bips: '<b>Not chosen yet</b> (BIP-361 needs one)' },
+      output: { delving: 'P2MR, one leaf type; a prefix byte on each key picks its scheme', hashcover: 'P2MR', lnpbp: 'P2MR with one leaf version, or the leaner P2ST draft', twophase: 'P2MR, one leaf version', bips: 'P2MR (BIP-360)' },
+      pqsig: { delving: '<b>SHRINCS</b> key type, optional since 17 Dec', hashcover: '<b>SHRINCS</b> opcode, optional', lnpbp: '<b>SHRINCS</b> opcode, optional', twophase: '<b>Hash-based key</b> committed now, checked only in phase 2', bips: '<b>Not chosen yet</b> (BIP-361 needs one)' },
       curve: { delving: '<b>P-521</b> (NIST)', hashcover: '<b>None</b> for now', lnpbp: '<b>Decaf448</b>', twophase: '<b>A larger curve</b>, unspecified', bips: '<b>None</b>' },
       secp: { delving: '<b>Only as an extra</b> signature in hybrids', hashcover: '<b>Kept</b> as today', lnpbp: '<b>Kept</b> as today', twophase: '<b>Kept</b>, main signer in phase 1', bips: '<b>Sunset</b> after ~5 years' },
-      trip: { delving: '<b>Yes</b>: mandatory P-521 NUMS Tripwire; ECC leaves may be disabled later', hashcover: '<b>No</b>', lnpbp: '<b>No</b>', twophase: '<b>No</b>', bips: '<b>Yes</b>: legacy spends blocked in phase B' },
+      trip: { delving: '<b>No</b> since 17 Dec; an opt-in version may return later', hashcover: '<b>No</b>', lnpbp: '<b>No</b>', twophase: '<b>No</b>', bips: '<b>Yes</b>: legacy spends blocked in phase B' },
       existing: { delving: '<b>No</b>, opt-in output', hashcover: '<b>No</b>', lnpbp: '<b>No</b>', twophase: '<b>No</b>', bips: '<b>Yes</b>, unmigrated coins frozen' },
-      philosophy: { delving: 'Planned migration away from elliptic curves', hashcover: 'Smallest additive change', lnpbp: 'Modular; wallets choose', twophase: 'Prepare now, enforce only if needed', bips: 'Push holders to migrate on a clock' },
-      status: { delving: 'High-level design; BIPs due end of Jan 2027. SHRINCS draft numbered BIP-363 (PR #2407 open)', hashcover: 'Website; opcode format TBD', lnpbp: 'Forum post + P2ST BIP draft', twophase: 'Forum post', bips: 'Drafts in the BIPs repo' }
+      philosophy: { delving: 'Move off secp256k1 to P-521, with SHRINCS available', hashcover: 'Smallest additive change', lnpbp: 'Modular; wallets choose', twophase: 'Prepare now, enforce only if needed', bips: 'Push holders to migrate on a clock' },
+      status: { delving: 'Revised high-level design (Waystone, 17 Dec). SHRINCS draft numbered BIP-363 (PR #2407 open)', hashcover: 'Website; opcode format TBD', lnpbp: 'Forum post + P2ST BIP draft', twophase: 'Forum post', bips: 'Drafts in the BIPs repo' }
     },
     cap: 'Green = keeps today\'s behaviour or no forced change; red = removes, restricts or forces; amber = new or partial. Hide columns with the switches. A simplified summary: see the sections above for detail.'
   },
@@ -342,8 +356,8 @@ window.PQ_I18N['en-US'] = {
     cap: 'Commonly given guidance, not financial advice. Only BIP-361 (a separate, contested draft) would ever impose a deadline.',
     watchTitle: 'What to watch next',
     watch: [
-      { t: 'Now', p: 'SHRINCS BIP-363 review (#2407) and the Delving debate.' },
-      { t: 'End of Jan 2027', p: 'Draft consensus BIPs with code from the ten authors.' },
+      { t: 'Now', p: 'The Waystone debate on Delving, and SHRINCS BIP-363 review (#2407).' },
+      { t: 'End of Jan 2027', p: 'Draft consensus BIPs, the goal set in the 3 Dec joint statement.' },
       { t: 'Then', p: 'Review, test networks, wallet and hardware work.' },
       { t: 'Date unknown', p: 'Activation, only if the community agrees.' }
     ],
@@ -368,7 +382,8 @@ window.PQ_I18N['en-US'] = {
       ['P-521', 'The largest standard NIST prime-field elliptic curve.'],
       ['Decaf448', 'A non-NIST elliptic-curve construction over a 448-bit field, Schnorr-friendly.'],
       ['NUMS point', '"Nothing up my sleeve": a public key built so that nobody knows its private key.'],
-      ['Tripwire', 'A consensus rule that disables ECC leaves if anyone signs for the NUMS point.'],
+      ['Tripwire', 'A consensus rule that disables ECC leaves if anyone signs for the NUMS point. Proposed on 7 Dec; dropped from Waystone on 17 Dec.'],
+      ['Waystone', 'The main group’s revised design (17 Dec 2026): a P2MR output with one leaf type, P-521, SHRINCS and hybrid key types, and no Tripwire.'],
       ['ECDLP', 'The elliptic-curve discrete logarithm problem that curve signatures rely on.'],
       ['CRQC', 'A cryptographically relevant quantum computer: one big enough to break ECDLP.'],
       ['Shor\'s algorithm', 'The quantum algorithm that breaks elliptic-curve and RSA cryptography.'],
@@ -379,6 +394,7 @@ window.PQ_I18N['en-US'] = {
     sourcesTitle: 'Sources',
     sources: {
       delving: 'Delving Bitcoin: Design for a Bitcoin cryptography upgrade',
+      waystone: 'Delving Bitcoin: Waystone, Bitcoin cryptography upgrade proposal',
       shrincs: 'bitcoin/bips PR #2407: SHRINCS (BIP-363)',
       hashcover: 'hashcover.org',
       lnpbpX: 'LNP/BP on X',
@@ -409,7 +425,8 @@ window.PQ_I18N['en-US'] = {
       { date: '2026-12-14', text: 'Added Ethan Heilman’s proposal for transaction compression with STARKs.' },
       { date: '2026-12-15', text: 'New section on the “fat curve” trade-offs: Giacomo Zucco’s table and Peter Zafonte’s article.' },
       { date: '2026-12-15', text: 'Every direct quote now links to its source. Giacomo Zucco’s quote moved to Community feedback; Ava Chow’s quote corrected to her exact words; P-521 seed discovery credited to Anthropic’s Frontier Red Team.' },
-      { date: '2026-12-17', text: 'SHRINCS draft numbered BIP-363 (15 Dec), with a 32-bit cap on the stateful index and a rule to save the counter before signing. PR #2407 is still open. New ideas on Delving (P2QOP, post-quantum key hidden in the EC key, SHRINCS subaccounts); feedback from Pieter Wuille and Anthony Towns.' }
+      { date: '2026-12-17', text: 'SHRINCS draft numbered BIP-363 (15 Dec), with a 32-bit cap on the stateful index and a rule to save the counter before signing. PR #2407 is still open. New ideas on Delving (P2QOP, post-quantum key hidden in the EC key, SHRINCS subaccounts); feedback from Pieter Wuille and Anthony Towns.' },
+      { date: '2026-12-18', text: 'The main design was revised as Waystone (Delving t/3789, 17 Dec): one leaf type with key-type prefixes, P-521 and SHRINCS hybrids, secp256k1 only inside hybrids, no Tripwire and no required SHRINCS path. New feedback from both threads. P-521 signature size updated to 131 bytes.' }
     ]
   }
 };

@@ -22,7 +22,8 @@
       { id: 'dec11', date: '2026-12-11' },
       { id: 'dec12', date: '2026-12-12' },
       { id: 'dec14', date: '2026-12-14' },
-      { id: 'dec15', date: '2026-12-15' }
+      { id: 'dec15', date: '2026-12-15' },
+      { id: 'dec17', date: '2026-12-17' }
     ],
     exposure: [
       { id: 'p2tr', level: 'high' },
@@ -33,7 +34,7 @@
       { id: 'p2mr', level: 'low' }
     ],
     // Signature and public key sizes in bytes (approximate where marked in the text).
-    sig: { shrincs_sf: 548, shrincs_sl: 5777, p521: 132, secp: 64 },
+    sig: { shrincs_sf: 548, shrincs_sl: 5777, p521: 131, secp: 64 },
     pk: { shrincs: 49, p521: 67, secp: 32 },
     leaves: [
       { id: 's', ver: 'pqc', sigs: ['shrincs'] },
@@ -44,7 +45,7 @@
     ],
     bars: [
       { id: 'secp', bytes: 64, cls: 'ecc' },
-      { id: 'p521', bytes: 132, cls: 'ecc' },
+      { id: 'p521', bytes: 131, cls: 'ecc' },
       { id: 'sf', bytes: 548, cls: 'pqc' },
       { id: 'sl', bytes: 5777, cls: 'pqc' },
       { id: 'slh', bytes: 7856, cls: 'mute' }
@@ -81,7 +82,18 @@
       { id: 'poinsot_cache', topic: 'process', stance: 'alternative', who: 'Antoine Poinsot', src: 'https://delvingbitcoin.org/t/3338/200' },
       { id: 'sipa_scope', topic: 'curve', stance: 'supports', who: 'Pieter Wuille', src: 'https://delvingbitcoin.org/t/3338/225' },
       { id: 'towns_scram', topic: 'trip', stance: 'alternative', who: 'Anthony Towns', src: 'https://delvingbitcoin.org/t/3485/100' },
-      { id: 'zucco_urgency', topic: 'curve', stance: 'opposes', who: 'Giacomo Zucco (X)', src: 'https://x.com/giacomozucco/status/2132799120066666537' }
+      { id: 'zucco_urgency', topic: 'curve', stance: 'opposes', who: 'Giacomo Zucco (X)', src: 'https://x.com/giacomozucco/status/2132799120066666537' },
+      { id: 'carman_way', topic: 'process', stance: 'supports', who: 'benthecarman', src: 'https://delvingbitcoin.org/t/3789/2' },
+      { id: 'specter_trip', topic: 'trip', stance: 'supports', who: 'Specter1', src: 'https://delvingbitcoin.org/t/3789/3' },
+      { id: 'thestack_trip', topic: 'trip', stance: 'alternative', who: 'theStack', src: 'https://delvingbitcoin.org/t/3338/227' },
+      { id: 'zkchesterton', topic: 'curve', stance: 'opposes', who: 'zkchesterton', src: 'https://delvingbitcoin.org/t/3789/6' },
+      { id: 'dario_k1', topic: 'curve', stance: 'opposes', who: 'darioAnongba', src: 'https://delvingbitcoin.org/t/3789/8' },
+      { id: 'black_hybrids', topic: 'curve', stance: 'alternative', who: 'Brandon Black', src: 'https://delvingbitcoin.org/t/3789/12' },
+      { id: 'vukolic', topic: 'curve', stance: 'alternative', who: 'vukolic', src: 'https://delvingbitcoin.org/t/3789/15' },
+      { id: 'sorpaas', topic: 'curve', stance: 'supports', who: 'sorpaas', src: 'https://delvingbitcoin.org/t/3789/30' },
+      { id: 'panicfarm', topic: 'trip', stance: 'supports', who: 'panicfarm', src: 'https://delvingbitcoin.org/t/3789/27' },
+      { id: 'moonsettler_way', topic: 'process', stance: 'alternative', who: 'moonsettler', src: 'https://delvingbitcoin.org/t/3789/4' },
+      { id: 'edil', topic: 'trip', stance: 'alternative', who: 'edil.medeiros', src: 'https://delvingbitcoin.org/t/3789/25' }
     ],
     curves: {
       rows: ['secp', 'bk383', 'bk511', 'decaf', 'p521', 'shrincs'],
@@ -101,22 +113,23 @@
         pqsig: ['y', 'y', 'y', 'm', 'n'],
         curve: ['m', 'n', 'm', 'm', 'n'],
         secp: ['m', 'y', 'y', 'y', 'n'],
-        trip: ['n', 'y', 'y', 'y', 'n'],
+        trip: ['y', 'y', 'y', 'y', 'n'],
         existing: ['y', 'y', 'y', 'y', 'n'],
         philosophy: ['', '', '', '', ''],
         status: ['', '', '', '', '']
       },
       priorities: {
         keepSecp: ['hashcover', 'lnpbp', 'twophase'],
-        noTrip: ['hashcover', 'lnpbp', 'twophase'],
+        noTrip: ['delving', 'hashcover', 'lnpbp', 'twophase'],
         noImpact: ['delving', 'hashcover', 'lnpbp', 'twophase'],
         newCurve: ['delving', 'lnpbp', 'twophase'],
         pqNow: ['delving', 'hashcover', 'lnpbp'],
-        planned: ['delving', 'bips']
+        planned: ['bips']
       }
     },
     sources: [
       ['delving', 'https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338'],
+      ['waystone', 'https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789'],
       ['shrincs', 'https://github.com/bitcoin/bips/pull/2407'],
       ['hashcover', 'https://hashcover.org/'],
       ['lnpbpX', 'https://x.com/lnp_bp/status/2131444168253685960'],
@@ -140,7 +153,7 @@
       ['shrincsSub', 'https://delvingbitcoin.org/t/3666'],
       ['anthropicSeeds', 'https://www.anthropic.com/research/ecdsa-curve-origins']
     ],
-    updated: '2026-12-17'
+    updated: '2026-12-18'
   };
 
   /* ---------- State ---------- */
@@ -302,7 +315,8 @@
     var more = '<div class="grid g2" style="margin-top: 14px">' +
       '<div class="card t-mute"><h4>' + t('delving.whyTaproot.t') + '</h4><p>' + t('delving.whyTaproot.p') + '</p></div>' +
       '<div class="card t-out"><h4>' + t('delving.changed.t') + '</h4><p>' + t('delving.changed.p') + '</p></div></div>';
-    return section('delving', '<p class="lead">' + t('delving.lead') + '</p>' + explorer + '<h3>' + t('delving.rulesTitle') + '</h3><div class="grid g3">' + rules + '</div>' + more);
+    var ws = '<div class="card t-out"><h4>' + t('delving.waystone.t') + '</h4><p>' + t('delving.waystone.p') + '</p><ul>' + t('delving.waystone.items').map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>' + cap(t('delving.waystone.cap'));
+    return section('delving', '<p class="lead">' + t('delving.lead') + '</p>' + ws + explorer + '<h3>' + t('delving.rulesTitle') + '</h3><div class="grid g3">' + rules + '</div>' + more);
   }
   function updateTree() {
     var leaf = DATA.leaves.filter(function (l) { return l.id === state.leaf; })[0];
@@ -389,6 +403,7 @@
       '<div class="card b-trip"><h4 style="color: var(--trip-ink)">' + t('tripwire.againstTitle') + '</h4><ul>' + t('tripwire.against').map(function (x) { return '<li><span class="minus">−</span><span>' + x + '</span></li>'; }).join('') + '</ul></div></div>';
     return section('tripwire', '<p class="lead">' + t('tripwire.lead') + '</p>' +
       '<h3>' + t('tripwire.curvesTitle') + '</h3><div class="grid g4">' + curves + '</div>' + cap(t('tripwire.curvesCap')) +
+      '<div class="status">' + icon('info') + '<p>' + t('tripwire.dropped') + '</p></div>' +
       '<h3 style="display: flex; gap: 8px; align-items: center">' + icon('zap', ' style="color: var(--trip)"') + t('tripwire.simTitle') + '</h3><p class="note" style="margin-bottom: 12px">' + t('tripwire.simLead') + '</p>' + sim + cap(t('tripwire.simCap')) +
       '<div class="status">' + icon('info') + '<p>' + t('tripwire.notAlarm') + '</p></div>' + pc + cap(t('tripwire.middle')));
   }

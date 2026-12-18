@@ -28,7 +28,7 @@ window.PQ_I18N['es'] = {
     pill: 'Guía viva · actualizada el {date}',
     title: 'La actualización poscuántica de Bitcoin: <em>las propuestas sobre la mesa</em>',
     lead: 'Una guía neutral e interactiva para usuarios de Bitcoin con curiosidad técnica. Qué se propone, en qué coinciden los diseños, en qué difieren y qué sigue en debate.',
-    status: '<b>El estado en una línea:</b> todo lo que hay aquí es una <b>propuesta o un borrador</b>. Nada está activado, nada se ha integrado en Bitcoin Core y ninguna propuesta de diciembre congela monedas existentes. Los borradores de BIP de consenso del grupo principal están previstos para <b>finales de enero de 2027</b>.',
+    status: '<b>El estado en una línea:</b> todo lo que hay aquí es una <b>propuesta o un borrador</b>. Nada está activado, nada se ha integrado en Bitcoin Core y ninguna propuesta de diciembre congela monedas existentes. Los borradores de BIP de consenso del grupo principal están previstos para <b>finales de enero de 2027</b>. El 17 dic el grupo principal revisó su diseño como <b>Waystone</b> y eliminó el Tripwire.',
     timelineTitle: 'Cómo se desarrolló diciembre de 2026',
     timelineCap: 'Haz clic en un evento para ver más detalles. Las fechas son las de publicación en Delving Bitcoin, GitHub y hashcover.org.',
     timeline: {
@@ -40,7 +40,8 @@ window.PQ_I18N['es'] = {
       dec11: { title: 'Borrador de BIP P2ST y una ruta en tres niveles.', text: 'LNP/BP propone una alternativa más ligera al output P2MR del BIP-360; Brandon Black traza una ruta más allá de Hashcover.', more: 'Pay-to-Script-Tree elimina restos de Taproot (annex, byte de leaf version, control block) y amplía los límites de tamaño lo suficiente para SHRINCS. El mismo día, Brandon Black (reardencode) propuso tres soft forks independientes: primero Hashcover, luego curvas de Koblitz más grandes y por último opcodes tripwire opcionales.' },
       dec12: { title: 'Seguimientos para Lightning y wallets.', text: 'Canales Lightning híbridos poscuánticos y claves SHRINCS desde una semilla.', more: 'roasbeef esbozó canales que combinan firmas MuSig2 con SHRINCS stateful en cada ruta de gasto. 21Fruits preguntó cómo derivar claves SHRINCS de una semilla BIP39, ya que una clave restaurada no puede restaurar su contador.' },
       dec14: { title: 'Tres ideas nuevas en Delving.', text: 'Una salida con clave protegida, una delegación poscuántica oculta y subcuentas SHRINCS.', more: 'Connoravila1 propuso P2QOP, una salida que combina una clave Schnorr protegida por un secreto con una clave de un solo uso basada en hash, sin Tripwire. moonsettler sugirió comprometer una clave poscuántica dentro de la clave privada EC. Sjors Provoost redactó un borrador de BIP para subcuentas SHRINCS, para que una wallet restaurada pueda seguir firmando en modo stateful.' },
-      dec15: { title: 'SHRINCS recibe un número de BIP.', text: 'El borrador de SHRINCS pasa a ser BIP-363.', more: 'El borrador del PR #2407 de bitcoin/bips lleva ahora el número de BIP 363 (estado Draft, asignado el 15 dic 2026). El PR sigue abierto y no se ha fusionado. La misma revisión limita el índice stateful a 32 bits para ajustarlo a la prueba de seguridad y exige que quien firma guarde el contador actualizado antes de firmar.' }
+      dec15: { title: 'SHRINCS recibe un número de BIP.', text: 'El borrador de SHRINCS pasa a ser BIP-363.', more: 'El borrador del PR #2407 de bitcoin/bips lleva ahora el número de BIP 363 (estado Draft, asignado el 15 dic 2026). El PR sigue abierto y no se ha fusionado. La misma revisión limita el índice stateful a 32 bits para ajustarlo a la prueba de seguridad y exige que quien firma guarde el contador actualizado antes de firmar.' },
+      dec17: { title: 'Waystone.', text: 'Se revisa el diseño principal: un solo tipo de hoja y sin Tripwire.', more: 'Pieter Wuille trasladó la discusión a un nuevo tema en Delving. El nuevo output es P2MR con un solo tipo de hoja; un byte de prefijo en cada clave pública elige P-521, SHRINCS, un híbrido de ambos, o cualquiera de ellos más secp256k1. secp256k1 sola sigue excluida, y una ruta SHRINCS de respaldo ya no es obligatoria. Las primeras respuestas celebran la eliminación del Tripwire; algunos siguen pidiendo una opción solo secp256k1, y unos pocos lamentan perder el Tripwire.' }
     }
   },
 
@@ -74,9 +75,9 @@ window.PQ_I18N['es'] = {
   },
 
   delving: {
-    eyebrow: 'Propuesta principal', title: '"Design for a Bitcoin cryptography upgrade"',
+    eyebrow: 'Propuesta principal', title: '"Design for a Bitcoin cryptography upgrade", ahora Waystone',
     lead: 'Publicado en Delving Bitcoin el <b>7 dic 2026</b>. Diez autores: Antoine Poinsot, Pieter Wuille, Matt Corallo, Jonas Nick, Tim Ruffing, Greg Sanders, Cory Fields, Michael Ford, Murch y "Andrew". Objetivo: borradores de BIP con código a finales de enero de 2027.',
-    explorerTitle: 'Pruébalo: gasta desde un output P2MR',
+    explorerTitle: 'Pruébalo: gasta desde un output P2MR (diseño del 7 dic)',
     explorerHint: 'Haz clic en una hoja para gastar a través de ella. Solo se revela esa hoja; las demás siguen ocultas tras hashes. Cambia el modo y la tarifa para ver el coste.',
     statefulToggle: 'SHRINCS en modo stateful',
     tripToggle: 'Tripwire activado',
@@ -93,14 +94,15 @@ window.PQ_I18N['es'] = {
     statRevealed: 'Hoja revelada', statHidden: 'Hojas que siguen privadas', statHiddenSub: '{n} hashes hermanos de 32 B',
     statWitness: 'Tamaño del witness', statFee: 'Comisión aproximada de esta entrada', statFeeSub: 'solo firmas, claves y prueba',
     treeCap: 'Un output puede contener hojas de ambas versiones. S = SHRINCS, P = P-521, k = secp256k1; los híbridos exigen todas las firmas indicadas. Tamaños estimados para un árbol de cinco hojas, sin el resto de la transacción.',
-    rulesTitle: 'Tres reglas que definen el diseño',
+    rulesTitle: 'Tres reglas del diseño del 7 dic',
     rules: [
-      { t: 'Siempre una ruta SHRINCS', p: 'Los monederos deben dar a cada output una ruta de gasto SHRINCS, para que las monedas sigan siendo gastables si se desactivan las hojas ECC.' },
+      { t: 'Siempre una ruta SHRINCS (eliminado el 17 dic)', p: 'Los monederos deben dar a cada output una ruta de gasto SHRINCS, para que las monedas sigan siendo gastables si se desactivan las hojas ECC.' },
       { t: 'Revelas solo lo que usas', p: 'Al gastar muestras una hoja y algunos hashes cortos. Las hojas no usadas siguen privadas y no cuestan nada en la cadena.' },
-      { t: 'Tripwire incorporado', p: 'Una regla de consenso desactiva las hojas ECC si alguna vez se rompe un punto de prueba P-521. Ver la sección 05.' }
+      { t: 'Tripwire incorporado (eliminado el 17 dic)', p: 'Una regla de consenso desactiva las hojas ECC si alguna vez se rompe un punto de prueba P-521. Ver la sección 05.' }
     ],
     whyTaproot: { t: '¿Por qué no ampliar Taproot sin más?', p: 'SegWit limita los witness programs a 40 bytes y una clave de estilo Taproot sin secp256k1 no cabría. Las leaf versions separadas también facilitan definir "desactivar la ECC" por hoja en lugar de por opcode.' },
-    changed: { t: 'Qué cambió tras las críticas', p: 'La primera versión no tenía secp256k1. Tras las objeciones se añadió como firma <b>adicional</b> en los híbridos. Una ruta solo con secp256k1 sigue excluida, porque el objetivo es abandonarla.' }
+    changed: { t: 'Qué cambió tras las críticas', p: 'La primera versión no tenía secp256k1. Tras las objeciones se añadió como firma <b>adicional</b> en los híbridos. Una ruta solo con secp256k1 sigue excluida, porque el objetivo es abandonarla. El 17 dic, Waystone eliminó el Tripwire y la ruta SHRINCS obligatoria, y sustituyó las dos leaf versions por un solo tipo de hoja.' },
+    waystone: { t: 'Actualización, 17 dic 2026: el diseño pasa a llamarse Waystone', p: 'Pieter Wuille publicó el diseño revisado de los autores en un nuevo tema de Delving, <a href="https://delvingbitcoin.org/t/3789" rel="noopener noreferrer" target="_blank">Waystone</a>: <a href="https://delvingbitcoin.org/t/3789/1" rel="noopener noreferrer" target="_blank">“The most important change is the removal of Tripwire and expected disabling.”</a> (El cambio más importante es la eliminación del Tripwire y de la desactivación esperada.)', items: ['<b>Output:</b> P2MR (BIP-360) con un solo tipo de hoja para los scripts, según las reglas y los opcodes del BIP-342 (Tapscript).', '<b>Tipos de clave:</b> un byte de prefijo en cada clave pública elige P-521 Schnorr (claves de 66 bytes, firmas de 131 bytes), SHRINCS (BIP-363), un híbrido P-521 + SHRINCS, o cualquiera de ellos con una firma secp256k1 adicional.', '<b>secp256k1</b> solo funciona dentro de los híbridos, así que toda dirección bc1z estaría a salvo de una secp256k1 debilitada.', '<b>Sin Tripwire</b> y sin ruta SHRINCS de respaldo obligatoria. Un Tripwire opcional podría volver más adelante como tipo de hoja aparte, o mediante ideas como Miner Lockdown o SCRAM.'], cap: 'El explorador y las tres reglas de abajo muestran el diseño del 7 dic, que se conserva como referencia. La publicación de Waystone no da un calendario.' }
   },
 
   shrincs: {
@@ -138,7 +140,8 @@ window.PQ_I18N['es'] = {
     ],
     curvesCap: 'Las curvas más grandes resisten más tiempo los ataques clásicos; ninguna resiste un ordenador cuántico grande.',
     simTitle: 'Simulador del Tripwire',
-    simLead: 'Recorre paso a paso qué ocurre si alguien demuestra que puede romper P-521.',
+    simLead: 'Recorre paso a paso cómo habría funcionado el Tripwire del diseño del 7 dic si alguien demostrara que puede romper P-521.',
+    dropped: '<b>Eliminado del diseño principal el 17 dic.</b> Waystone elimina el Tripwire y la expectativa de que se desactiven las hojas ECC. Los autores dicen que un Tripwire opcional podría volver más adelante como tipo de hoja aparte, o con ideas como Miner Lockdown o SCRAM. El simulador de abajo muestra cómo habría funcionado la versión del 7 dic.',
     steps: [
       { t: 'Punto de prueba fijado', p: 'El consenso fija un punto P-521 "nothing-up-my-sleeve". Nadie conoce su clave privada.' },
       { t: 'Alguien firma por él', p: 'Solo es posible si se resuelven las matemáticas de P-521, por medios cuánticos o clásicos.' },
@@ -165,14 +168,14 @@ window.PQ_I18N['es'] = {
   },
 
   feedback: {
-    eyebrow: 'Delving y más, 7-15 dic', title: 'Qué dice la comunidad',
+    eyebrow: 'Delving y más, 7-18 dic', title: 'Qué dice la comunidad',
     lead: 'Filtra por tema y postura. Las posturas están parafraseadas de publicaciones públicas y pueden haber cambiado. Cada tarjeta enlaza a la publicación que resume.',
     topicLabel: 'Tema', stanceLabel: 'Postura',
     topics: { all: 'Todos los temas', leaf: 'Leaf versions', curve: 'P-521 vs secp256k1', trip: 'Tripwire', process: 'Proceso y monederos' },
     stances: { all: 'Todas las posturas', supports: 'A favor', opposes: 'En contra', alternative: 'Alternativa' },
     count: '{n} de {total} posturas',
     source: 'Fuente',
-    cap: '"A favor" y "en contra" se refieren a ese elemento del diseño de Delving, no a la actualización en su conjunto. Los nombres son los usados en Delving Bitcoin.',
+    cap: '"A favor" y "en contra" se refieren a ese elemento del diseño principal (Waystone desde el 17 dic; en el tema Tripwire, a tener un Tripwire), no a la actualización en su conjunto. Los nombres son los usados en Delving Bitcoin.',
     items: {
       wuille_leaf: 'Desactivar las curvas elípticas es mucho más fácil de razonar por hoja de script que por opcode.',
       ingala_leaf: 'Indicar el esquema de firma, y si aplica un Tripwire, con un prefijo en la clave en lugar de crear versiones de Script divergentes.',
@@ -205,7 +208,18 @@ window.PQ_I18N['es'] = {
       poinsot_cache: 'Planteó una caché de firmas para limitar el tiempo de validación de las grandes firmas SHRINCS.',
       sipa_scope: 'Coautor. Sostiene que hoy no es práctico pasar por completo a firmas poscuánticas: “Really this proposal should be seen as a “migration to secp521r1, with SHRINCS backups”.” (En realidad esta propuesta debería verse como una “migración a secp521r1, con respaldos SHRINCS”.)',
       towns_scram: 'Dice que el Tripwire sirve más a quienes propongan futuros soft forks que a los usuarios, y que desactivar una ruta de gasto sería casi con certeza confiscatorio. Propone en su lugar un interruptor de emergencia opcional llamado "SCRAM".',
-      zucco_urgency: '“I consider the sense of urgency entirely misguided, if not manufactured.” (Considero la sensación de urgencia totalmente equivocada, si no fabricada.) Explica por qué su clasificación de las curvas gordas difiere del artículo de Peter Zafonte, dando mucho peso a los puntos débiles de P-521.'
+      zucco_urgency: '“I consider the sense of urgency entirely misguided, if not manufactured.” (Considero la sensación de urgencia totalmente equivocada, si no fabricada.) Explica por qué su clasificación de las curvas gordas difiere del artículo de Peter Zafonte, dando mucho peso a los puntos débiles de P-521.',
+      carman_way: 'Apoya plenamente Waystone y valora cómo se recogieron las críticas.',
+      specter_trip: 'Sigue prefiriendo un Tripwire, porque empujaría a los monederos a añadir una ruta SHRINCS de respaldo, pero acepta Waystone sin él.',
+      thestack_trip: 'Dudaba de que exigir de hecho una ruta SHRINCS funcionara, porque los monederos podrían quedarse en secp256k1. Aceptaría eliminar el Tripwire o hacerlo opt-in u opt-out, aunque el opt-in podría delatar qué monedero se usa.',
+      zkchesterton: 'Objeción principal a Waystone: no hay opción solo secp256k1. Quiere secp256k1 para el gasto diario, con las demás ramas como respaldo.',
+      dario_k1: 'Apoya eliminar el Tripwire y usar P-521 Schnorr, pero sigue en desacuerdo con excluir secp256k1 sola.',
+      black_hybrids: 'Califica Waystone de mejora enorme y pide quitar los híbridos de clave obligatorios en favor de tres tipos de clave.',
+      vukolic: 'Propone un tipo de dirección bc1k aparte para secp256k1 sola en P2MR, dejando bc1z para los híbridos.',
+      sorpaas: 'Señala que en Waystone ya es posible un gasto solo secp256k1 combinándolo con una clave P-521 conocida que cualquiera puede gastar; da su ACK a la propuesta.',
+      panicfarm: 'Considera imprudente eliminar el Tripwire y seguir apostando por las curvas elípticas, dado el progreso subexponencial contra ECC.',
+      moonsettler_way: 'Dice que Waystone cumple los requisitos mínimos, pero sigue cuestionando las firmas stateless de 5.777 bytes.',
+      edil: 'Ve razonable eliminar el Tripwire, pero considera un error a largo plazo la falta de un mecanismo criptográfico de retirada.'
     }
   },
 
@@ -316,18 +330,18 @@ window.PQ_I18N['es'] = {
     priorities: { keepSecp: 'mantienen secp256k1 tal cual', noTrip: 'no tienen Tripwire', noImpact: 'nunca tocan las monedas existentes', newCurve: 'añaden una curva más grande', pqNow: 'permiten gastar con SHRINCS desde el inicio', planned: 'planifican abandonar la ECC' },
     matchOut: 'Coinciden: {list}.', noMatch: 'Ningún diseño cumple todas las características seleccionadas.',
     question: 'Pregunta',
-    cols: { delving: 'Diseño de Delving (10 desarrolladores)', hashcover: 'Hashcover', lnpbp: 'LNP/BP (Orlovsky)', twophase: 'Dos fases (pyth)', bips: 'BIP-360 + BIP-361' },
-    colsShort: { delving: 'Delving', hashcover: 'Hashcover', lnpbp: 'LNP/BP', twophase: 'Dos fases', bips: 'BIP-360/361' },
-    rows: { output: 'Nuevo output', pqsig: 'Firma poscuántica', curve: 'Curva elíptica más grande', secp: 'secp256k1', trip: 'Tripwire o desactivación forzada', existing: '¿Afecta a monedas existentes?', philosophy: 'Filosofía', status: 'Estado (14 dic 2026)' },
+    cols: { delving: 'Waystone (diseño principal)', hashcover: 'Hashcover', lnpbp: 'LNP/BP (Orlovsky)', twophase: 'Dos fases (pyth)', bips: 'BIP-360 + BIP-361' },
+    colsShort: { delving: 'Waystone', hashcover: 'Hashcover', lnpbp: 'LNP/BP', twophase: 'Dos fases', bips: 'BIP-360/361' },
+    rows: { output: 'Nuevo output', pqsig: 'Firma poscuántica', curve: 'Curva elíptica más grande', secp: 'secp256k1', trip: 'Tripwire o desactivación forzada', existing: '¿Afecta a monedas existentes?', philosophy: 'Filosofía', status: 'Estado (18 dic 2026)' },
     cells: {
-      output: { delving: 'Estilo P2MR, dos leaf versions (PQC, ECC)', hashcover: 'P2MR', lnpbp: 'P2MR con una leaf version, o el borrador más ligero P2ST', twophase: 'P2MR, una leaf version', bips: 'P2MR (BIP-360)' },
-      pqsig: { delving: '<b>SHRINCS</b>, obligatoria en cada output', hashcover: '<b>SHRINCS</b> vía opcode, opcional', lnpbp: '<b>SHRINCS</b> vía opcode, opcional', twophase: '<b>Clave basada en hash</b> comprometida ya, verificada solo en la fase 2', bips: '<b>Aún sin elegir</b> (el BIP-361 necesita una)' },
+      output: { delving: 'P2MR, un solo tipo de hoja; un byte de prefijo en cada clave elige su esquema', hashcover: 'P2MR', lnpbp: 'P2MR con una leaf version, o el borrador más ligero P2ST', twophase: 'P2MR, una leaf version', bips: 'P2MR (BIP-360)' },
+      pqsig: { delving: '<b>SHRINCS</b> como tipo de clave, opcional desde el 17 dic', hashcover: '<b>SHRINCS</b> vía opcode, opcional', lnpbp: '<b>SHRINCS</b> vía opcode, opcional', twophase: '<b>Clave basada en hash</b> comprometida ya, verificada solo en la fase 2', bips: '<b>Aún sin elegir</b> (el BIP-361 necesita una)' },
       curve: { delving: '<b>P-521</b> (NIST)', hashcover: '<b>Ninguna</b> por ahora', lnpbp: '<b>Decaf448</b>', twophase: '<b>Una curva más grande</b>, sin especificar', bips: '<b>Ninguna</b>' },
       secp: { delving: '<b>Solo como firma adicional</b> en híbridos', hashcover: '<b>Se mantiene</b> como hoy', lnpbp: '<b>Se mantiene</b> como hoy', twophase: '<b>Se mantiene</b>, firma principal en la fase 1', bips: '<b>Retirada</b> tras ~5 años' },
-      trip: { delving: '<b>Sí</b>: Tripwire NUMS de P-521 obligatorio; las hojas ECC podrían desactivarse más adelante', hashcover: '<b>No</b>', lnpbp: '<b>No</b>', twophase: '<b>No</b>', bips: '<b>Sí</b>: gastos legacy bloqueados en la fase B' },
+      trip: { delving: '<b>No</b> desde el 17 dic; una versión opcional podría volver', hashcover: '<b>No</b>', lnpbp: '<b>No</b>', twophase: '<b>No</b>', bips: '<b>Sí</b>: gastos legacy bloqueados en la fase B' },
       existing: { delving: '<b>No</b>, output opcional', hashcover: '<b>No</b>', lnpbp: '<b>No</b>', twophase: '<b>No</b>', bips: '<b>Sí</b>, monedas no migradas congeladas' },
-      philosophy: { delving: 'Migración planificada para dejar las curvas elípticas', hashcover: 'El cambio aditivo más pequeño', lnpbp: 'Modular; eligen los monederos', twophase: 'Prepararse ya, imponer solo si hace falta', bips: 'Empujar a migrar con un plazo' },
-      status: { delving: 'Diseño de alto nivel; BIP previstos para finales de ene 2027. borrador de SHRINCS numerado BIP-363 (PR #2407 abierto)', hashcover: 'Sitio web; formato del opcode por definir', lnpbp: 'Publicación en el foro + borrador de BIP P2ST', twophase: 'Publicación en el foro', bips: 'Borradores en el repositorio de BIP' }
+      philosophy: { delving: 'Dejar secp256k1 por P-521, con SHRINCS disponible', hashcover: 'El cambio aditivo más pequeño', lnpbp: 'Modular; eligen los monederos', twophase: 'Prepararse ya, imponer solo si hace falta', bips: 'Empujar a migrar con un plazo' },
+      status: { delving: 'Diseño de alto nivel revisado (Waystone, 17 dic). Borrador de SHRINCS numerado BIP-363 (PR #2407 abierto)', hashcover: 'Sitio web; formato del opcode por definir', lnpbp: 'Publicación en el foro + borrador de BIP P2ST', twophase: 'Publicación en el foro', bips: 'Borradores en el repositorio de BIP' }
     },
     cap: 'Verde = mantiene el comportamiento actual o no obliga a nada; rojo = elimina, restringe u obliga; ámbar = nuevo o parcial. Oculta columnas con los interruptores. Resumen simplificado: los detalles están en las secciones anteriores.'
   },
@@ -342,8 +356,8 @@ window.PQ_I18N['es'] = {
     cap: 'Consejos habituales, no asesoramiento financiero. Solo el BIP-361 (un borrador aparte y polémico) impondría una fecha límite.',
     watchTitle: 'Qué seguir de cerca',
     watch: [
-      { t: 'Ahora', p: 'Revisión del BIP-363 de SHRINCS (#2407) y debate en Delving.' },
-      { t: 'Finales de ene 2027', p: 'Borradores de BIP de consenso con código de los diez autores.' },
+      { t: 'Ahora', p: 'El debate sobre Waystone en Delving y la revisión del BIP-363 de SHRINCS (#2407).' },
+      { t: 'Finales de ene 2027', p: 'Borradores de BIP de consenso, el objetivo fijado en la declaración conjunta del 3 dic.' },
       { t: 'Después', p: 'Revisión, redes de prueba, trabajo en monederos y hardware.' },
       { t: 'Fecha desconocida', p: 'Activación, solo si la comunidad está de acuerdo.' }
     ],
@@ -368,7 +382,8 @@ window.PQ_I18N['es'] = {
       ['P-521', 'La mayor curva elíptica estándar del NIST sobre cuerpo primo.'],
       ['Decaf448', 'Una construcción de curva elíptica no NIST sobre un cuerpo de 448 bits, apta para Schnorr.'],
       ['Punto NUMS', '"Nothing up my sleeve": una clave pública construida de modo que nadie conozca su clave privada.'],
-      ['Tripwire', 'Una regla de consenso que desactiva las hojas ECC si alguien firma por el punto NUMS.'],
+      ['Tripwire', 'Una regla de consenso que desactiva las hojas ECC si alguien firma por el punto NUMS. Propuesto el 7 dic; eliminado de Waystone el 17 dic.'],
+      ['Waystone', 'El diseño revisado del grupo principal (17 dic 2026): un output P2MR con un solo tipo de hoja, tipos de clave P-521, SHRINCS e híbridos, y sin Tripwire.'],
       ['ECDLP', 'El problema del logaritmo discreto en curvas elípticas, en el que se basan las firmas de curva.'],
       ['CRQC', 'Ordenador cuántico criptográficamente relevante: lo bastante grande para romper el ECDLP.'],
       ['Algoritmo de Shor', 'El algoritmo cuántico que rompe la criptografía de curvas elípticas y RSA.'],
@@ -379,6 +394,7 @@ window.PQ_I18N['es'] = {
     sourcesTitle: 'Fuentes',
     sources: {
       delving: 'Delving Bitcoin: Design for a Bitcoin cryptography upgrade',
+      waystone: 'Delving Bitcoin: Waystone, Bitcoin cryptography upgrade proposal',
       shrincs: 'bitcoin/bips PR #2407: SHRINCS (BIP-363)',
       hashcover: 'hashcover.org',
       lnpbpX: 'LNP/BP en X',
@@ -409,7 +425,8 @@ window.PQ_I18N['es'] = {
       { date: '2026-12-14', text: 'Se añadió la propuesta de Ethan Heilman para comprimir transacciones con pruebas STARK.' },
       { date: '2026-12-15', text: 'Nueva sección sobre los compromisos de las “curvas gordas”: la tabla de Giacomo Zucco y el artículo de Peter Zafonte.' },
       { date: '2026-12-15', text: 'Cada cita directa enlaza ahora a su fuente. La cita de Giacomo Zucco pasó a Opiniones de la comunidad; la cita de Ava Chow se corrigió con sus palabras exactas; el hallazgo de la semilla de P-521 se atribuye al Frontier Red Team de Anthropic.' },
-      { date: '2026-12-17', text: 'El borrador de SHRINCS se numeró BIP-363 (15 dic), con un límite de 32 bits para el índice stateful y la regla de guardar el contador antes de firmar. El PR #2407 sigue abierto. Ideas nuevas en Delving (P2QOP, clave poscuántica oculta en la clave EC, subcuentas SHRINCS); opiniones de Pieter Wuille y Anthony Towns.' }
+      { date: '2026-12-17', text: 'El borrador de SHRINCS se numeró BIP-363 (15 dic), con un límite de 32 bits para el índice stateful y la regla de guardar el contador antes de firmar. El PR #2407 sigue abierto. Ideas nuevas en Delving (P2QOP, clave poscuántica oculta en la clave EC, subcuentas SHRINCS); opiniones de Pieter Wuille y Anthony Towns.' },
+      { date: '2026-12-18', text: 'El diseño principal se revisó como Waystone (Delving t/3789, 17 dic): un solo tipo de hoja con prefijos de tipo de clave, híbridos P-521 y SHRINCS, secp256k1 solo dentro de híbridos, sin Tripwire y sin ruta SHRINCS obligatoria. Nuevas opiniones en ambos hilos. Tamaño de la firma P-521 actualizado a 131 bytes.' }
     ]
   }
 };
